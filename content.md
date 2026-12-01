@@ -88,7 +88,6 @@ My [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyP
 ![A man juggling flaming torches at night in front of a piano shop, snow on the ground](img/photography/fire-juggler.jpg)
 ![A tall bonfire against a purple dusk sky](img/photography/bonfire-dusk.jpg)
 ![A tall bonfire at night](img/photography/bonfire-night.jpg)
-
 ![A person in silhouette reflected in a window over a snowy peak at sunset](img/photography/window-reflection.jpg)
 
 ## Connection
