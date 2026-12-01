@@ -88,9 +88,6 @@
 
     .story p { font-size: 1.15rem; line-height: 1.75; }
 
-    ul.plain { list-style: none; padding: 0; margin: 0; }
-    ul.plain li { margin-bottom: .9rem; font-size: .98rem; line-height: 1.55; }
-    ul.plain em { color: var(--muted); }
     .small { font-size: .95rem; color: var(--muted); }
     .small b { color: var(--fg); font-weight: 600; }
 
@@ -100,10 +97,29 @@
     .gallery img { width: 100%; height: auto; display: block; border-radius: 4px; filter: saturate(.95); transition: opacity .2s, filter .2s; }
     .gallery a:hover img, .gallery a:focus-visible img { opacity: .88; filter: saturate(1.1); }
 
-    .quotes { margin-top: 3rem; }
     blockquote { margin: 2.5rem 0 0; padding: 0; text-align: center; font-style: italic; color: var(--muted); font-size: 1.05rem; }
     blockquote cite { display: block; font: .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-top: .6rem; font-style: normal; }
 
+
+    /* markdown content */
+    h3 { font: 600 1.15rem/1.3 var(--serif); margin: 2.2rem 0 .8rem; }
+    h4 { font: 600 .8rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.8rem 0 .6rem; }
+    section img { max-width: 100%; height: auto; border-radius: 4px; }
+    section ul { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+    section ol { padding-left: 1.4rem; margin: 0 0 1.2rem; }
+    section li { margin-bottom: .9rem; font-size: .98rem; line-height: 1.55; }
+    section li em { color: var(--muted); }
+    .table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+    table { border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+    th, td { text-align: left; padding: .55rem 1.2rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font: 600 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--line); padding: .1em .35em; border-radius: 3px; }
+    pre { overflow-x: auto; background: var(--line); padding: 1rem; border-radius: 4px; margin: 0 0 1.2rem; }
+    pre code { background: none; padding: 0; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+    .gallery { margin-bottom: 1.2rem; }
+    .gallery img { aspect-ratio: var(--r); object-fit: cover; }
+    blockquote p { margin: 0; }
 
     /* sparks */
     .spark { position: fixed; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 30; animation: fly .7s ease-out forwards; }
@@ -118,23 +134,15 @@
   </style>
 </head>
 <body>
+<!-- The words, links and photos on this page live in content.md. Edit that file, not this one. -->
 <nav class="bar" aria-label="Sections">
-  <div class="bar-inner">
-    <a href="#work">Work & Edu</a>
-    <a href="#research">Research</a>
-    <a href="#photography">Photography</a>
-    <a href="#connection">Connection</a>
-    <span class="sep" aria-hidden="true"></span>
-    <a rel="me" href="https://www.linkedin.com/in/woodjmichael">LinkedIn</a>
-    <a rel="me" href="https://github.com/woodjmichael">GitHub</a>
-    <a href="https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyPIlUZNbY9Pzc/edit?usp=drivesdk">Resume</a>
-  </div>
+  <div class="bar-inner" id="bar"></div>
 </nav>
 
 <main id="top">
   <header>
-    <h1>Michael Wood<button id="spark" aria-label="Make a spark" title="Go on, touch both terminals">.</button></h1>
-    <p class="tagline">Full stack renewable energy engineer. Lecco, Italy & Vermont.</p>
+    <h1><span id="title">Michael Wood</span><button id="spark" aria-label="Make a spark" title="Go on, touch both terminals">.</button></h1>
+    <p class="tagline" id="tagline"></p>
 
     <figure class="curve" aria-hidden="true">
       <svg viewBox="0 0 600 56" preserveAspectRatio="none">
@@ -145,126 +153,170 @@
     </figure>
   </header>
 
-  <section id="story" class="story">
-    <p>Swish thump, swish thump. Cold air becomes visible breath. Dry snow and a green tea smell to this forest.</p>
-    <p>While backcountry ski touring I quite literally have hours to think about Ted Chiang short stories, error distributions, and what we're going to do about all this climate change. And sandwiches.</p>
-    <p>I've been working on sticky problems in renewable energy for 20 years. I don't have any magical solution, but I've learned that I can move mountains with good training, setting a solid but sustainable pace, and talking through everything with my super competent peers.</p>
-    <p>Also by having fun. I love what I do.</p>
-  </section>
-
-  <section id="work">
-    <h2>Work & Education</h2>
-    <p><strong>muGrid Analytics</strong>, Golden CO. Senior Engineer. Microgrid design, load forecasting and dispatch optimization, for remote towns, campuses and everything between.</p>
-    <p class="small"><b>Before that:</b> solar trackers at Solaflect Energy in Vermont, village microhydro turbines in Rwanda, and a assisstant engineer aboard the Semester at Sea sailing tall ship. 
-    <p class="small"><b>Education:</b> PhD at Politecnico di Milano on forecasting and energy management. Bachelor's at Dartmouth College for electrical engineering. 
-    <p class="small"><b>Tools:</b> Python (pandas, TensorFlow, Pyomo), Generative AI (Claude code), PowerWorld, System Advisor Model, QGIS, soldering iron, sewing machine. English native, Italian professional.</p>
-    My <a href="https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyPIlUZNbY9Pzc/edit?usp=drivesdk">resume</a> and <a href="https://www.linkedin.com/in/woodjmichael">linkedin</a> have more detail of course.</p>
-  </section>
-
-  <section id="research">
-    <h2>Research</h2>
-    <ul class="plain">
-      <li>Comparing Peak Electricity Forecasting Models for an Industrial and a Residential Building. <em>Mathematics and Computers in Simulation, 2025.</em></li>
-      <li>The Value of Forecasting: The Effect of Building Load Forecast Errors on the Performance of an Optimal Energy Management System. <em>RTSI, 2024.</em></li>
-      <li>Impact of PV and EV Forecasting in the Operation of a Microgrid. <em>MDPI Forecasting, 2024.</em></li>
-      <li>Peak Shaving with Bifacial Solar PV: Simulated Storage Battery Dispatch for Electric Vehicle Charging. <em>EEEIC, 2024.</em></li>
-      <li>Solar and Grid Power Integration for Dynamic Energy Management in EV Charging and Load Fulfillment with Fuzzy Logic. <em>AEIT, 2023.</em></li>
-      <li>Day Ahead Electric Load Forecast: A Comprehensive LSTM-EMD Methodology and Several Diverse Case Studies. <em>MDPI Forecasting, 2023.</em></li>
-      <li>Strategies for Hybrid Renewable Energy Sources Integration in Smart Grids and Microgrids, in <em>Hybrid Energy Systems: Planning, Operation, and Optimization.</em> IET Publishing, in press.</li>
-    </ul>
-  </section>
-
-  <section id="photography">
-    <h2>Photography</h2>
-    <div class="gallery">
-      <a href="img/photography/01-skiing-powder.jpg" target="_blank" rel="noopener" style="--r:1.499"><img src="img/photography/thumbs/01-skiing-powder.jpg" width="1000" height="667" alt="A skier carving through deep powder snow in a cloud of spray" loading="lazy" decoding="async"></a>
-      <a href="img/photography/02-ski-trees.jpg" target="_blank" rel="noopener" style="--r:1.337"><img src="img/photography/thumbs/02-ski-trees.jpg" width="1000" height="748" alt="Skier in deep powder among bare birch trees" loading="lazy" decoding="async"></a>
-      <a href="img/photography/03-ski-powder-face.jpg" target="_blank" rel="noopener" style="--r:1.364"><img src="img/photography/thumbs/03-ski-powder-face.jpg" width="1000" height="733" alt="Skier buried in a cloud of powder" loading="lazy" decoding="async"></a>
-      <a href="img/photography/04-ski-pine-spray.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/04-ski-pine-spray.jpg" width="1000" height="750" alt="Skier throwing powder among snowy pines" loading="lazy" decoding="async"></a>
-      <a href="img/photography/05-ski-sunburst.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/05-ski-sunburst.jpg" width="1000" height="668" alt="Skier carving a powder turn on a sunlit slope under a low sun" loading="lazy" decoding="async"></a>
-      <a href="img/photography/06-ski-ridge-spray.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/06-ski-ridge-spray.jpg" width="1000" height="668" alt="Skier kicking up powder below a rocky ridge" loading="lazy" decoding="async"></a>
-      <a href="img/photography/07-ski-rocky-face.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/07-ski-rocky-face.jpg" width="1000" height="750" alt="A skier dropping into a powder chute between rust-colored rocks while a friend films from above" loading="lazy" decoding="async"></a>
-      <a href="img/photography/08-ski-laughing.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/08-ski-laughing.jpg" width="1000" height="750" alt="A laughing skier half buried in fresh powder, goggles and hat caked with snow" loading="lazy" decoding="async"></a>
-      <a href="img/photography/09-ski-misty-slope.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/09-ski-misty-slope.jpg" width="1000" height="750" alt="A skier in powder on a steep, sunlit slope among pines with a misty valley behind" loading="lazy" decoding="async"></a>
-      <a href="img/photography/10-ski-skinning.jpg" target="_blank" rel="noopener" style="--r:0.999"><img src="img/photography/thumbs/10-ski-skinning.jpg" width="999" height="1000" alt="Three ski tourers skinning up a snowy slope in a whiteout" loading="lazy" decoding="async"></a>
-      <a href="img/photography/11-ski-moon.jpg" target="_blank" rel="noopener" style="--r:1.502"><img src="img/photography/thumbs/11-ski-moon.jpg" width="1000" height="666" alt="Two skiers in a piggyback pose, edited onto the surface of the moon with Earth rising behind" loading="lazy" decoding="async"></a>
-      <a href="img/photography/12-summit-sunrise.jpg" target="_blank" rel="noopener" style="--r:1.499"><img src="img/photography/thumbs/12-summit-sunrise.jpg" width="1000" height="667" alt="Two people on a rocky summit at sunrise, with layers of hazy mountains and a lake below" loading="lazy" decoding="async"></a>
-      <a href="img/photography/13-summit-portrait.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/13-summit-portrait.jpg" width="1000" height="668" alt="A smiling man in a blue down jacket and hood with snowy peaks behind him" loading="lazy" decoding="async"></a>
-      <a href="img/photography/14-window-reflection.jpg" target="_blank" rel="noopener" style="--r:1.499"><img src="img/photography/thumbs/14-window-reflection.jpg" width="1000" height="667" alt="A person in silhouette reflected in a window over a snowy peak at sunset" loading="lazy" decoding="async"></a>
-      <a href="img/photography/15-aspens-dusk.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/15-aspens-dusk.jpg" width="1000" height="668" alt="Bare aspen trees in silhouette against a blue and violet dusk sky, snowy ridge below" loading="lazy" decoding="async"></a>
-      <a href="img/photography/16-snow-hut.jpg" target="_blank" rel="noopener" style="--r:1.335"><img src="img/photography/thumbs/16-snow-hut.jpg" width="1000" height="749" alt="A timber woodshed under a huge cap of snow in a snowy forest" loading="lazy" decoding="async"></a>
-      <a href="img/photography/17-lichen-mustache.jpg" target="_blank" rel="noopener" style="--r:0.747"><img src="img/photography/thumbs/17-lichen-mustache.jpg" width="1000" height="1338" alt="A man in a hood wearing a lichen mustache in a snowy forest" loading="lazy" decoding="async"></a>
-      <a href="img/photography/18-sunglasses.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/18-sunglasses.jpg" width="1000" height="668" alt="Mirrored sunglasses on a striped beanie, reflecting a climbing wall" loading="lazy" decoding="async"></a>
-      <a href="img/photography/19-mountain-lake-bw.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/19-mountain-lake-bw.jpg" width="1000" height="750" alt="Black and white view of a still alpine lake reflecting a jagged peak and dark pines" loading="lazy" decoding="async"></a>
-      <a href="img/photography/20-wildflowers.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/20-wildflowers.jpg" width="1000" height="750" alt="A meadow of orange, yellow and purple wildflowers below a snow-streaked peak" loading="lazy" decoding="async"></a>
-      <a href="img/photography/21-berries.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/21-berries.jpg" width="1000" height="750" alt="Red berries on a branch glowing in low sun" loading="lazy" decoding="async"></a>
-      <a href="img/photography/22-rope-swing.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/22-rope-swing.jpg" width="1000" height="668" alt="Someone swinging on a rope over a turquoise lagoon, framed by leaning palm trees" loading="lazy" decoding="async"></a>
-      <a href="img/photography/23-pickup-truck.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/23-pickup-truck.jpg" width="1000" height="668" alt="A pickup truck passing a shed built from a shipping container" loading="lazy" decoding="async"></a>
-      <a href="img/photography/24-kayak-dog.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/24-kayak-dog.jpg" width="1000" height="750" alt="A woman paddling a red kayak with a happy dog in a life vest" loading="lazy" decoding="async"></a>
-      <a href="img/photography/25-kitesurfing.jpg" target="_blank" rel="noopener" style="--r:1.342"><img src="img/photography/thumbs/25-kitesurfing.jpg" width="1000" height="745" alt="Kites over the sea at sunset, with kitesurfers in the shallows" loading="lazy" decoding="async"></a>
-      <a href="img/photography/26-sunset-clouds.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/26-sunset-clouds.jpg" width="1000" height="668" alt="Dark clouds edged in orange over the sea at sunset" loading="lazy" decoding="async"></a>
-      <a href="img/photography/27-flower-petals.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/27-flower-petals.jpg" width="1000" height="668" alt="Flower petals floating on dark blue water" loading="lazy" decoding="async"></a>
-      <a href="img/photography/28-rigging.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/28-rigging.jpg" width="1000" height="668" alt="Climbing the rigging next to a sail" loading="lazy" decoding="async"></a>
-      <a href="img/photography/29-deck-sextant.jpg" target="_blank" rel="noopener" style="--r:1.727"><img src="img/photography/thumbs/29-deck-sextant.jpg" width="1000" height="579" alt="Crew on the deck of a sailing ship, one holding a sextant, another playing guitar" loading="lazy" decoding="async"></a>
-      <a href="img/photography/30-nautical-chart.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/30-nautical-chart.jpg" width="1000" height="668" alt="Nautical charts on a table in a patch of sunlight, with a brass weight" loading="lazy" decoding="async"></a>
-      <a href="img/photography/31-campervan-cove.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/31-campervan-cove.jpg" width="1000" height="668" alt="A campervan and a family dinner on a rocky shore at sunset" loading="lazy" decoding="async"></a>
-      <a href="img/photography/32-canal.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/32-canal.jpg" width="1000" height="668" alt="A narrow canal lined with weathered brick buildings and reflections" loading="lazy" decoding="async"></a>
-      <a href="img/photography/33-wooden-door.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/33-wooden-door.jpg" width="1000" height="668" alt="A man in a vest leaning on a big open wooden door" loading="lazy" decoding="async"></a>
-      <a href="img/photography/34-rooftops-sunset.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/34-rooftops-sunset.jpg" width="1000" height="750" alt="Hazy sunset light over tiled rooftops and rolling hills" loading="lazy" decoding="async"></a>
-      <a href="img/photography/35-sky-rays.jpg" target="_blank" rel="noopener" style="--r:2.092"><img src="img/photography/thumbs/35-sky-rays.jpg" width="1000" height="478" alt="Shafts of light breaking through dark clouds over misty hills" loading="lazy" decoding="async"></a>
-      <a href="img/photography/36-jump-silhouette.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/36-jump-silhouette.jpg" width="1000" height="750" alt="A person leaping in silhouette against the sun at a hilltop viewpoint" loading="lazy" decoding="async"></a>
-      <a href="img/photography/37-blue-doors.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/37-blue-doors.jpg" width="1000" height="750" alt="Peeling blue double doors with iron grilles and a climbing vine" loading="lazy" decoding="async"></a>
-      <a href="img/photography/38-blue-red-houses.jpg" target="_blank" rel="noopener" style="--r:1.316"><img src="img/photography/thumbs/38-blue-red-houses.jpg" width="1000" height="760" alt="A bright blue house and a red house under tile roofs against a clear sky, with a pigeon in flight" loading="lazy" decoding="async"></a>
-      <a href="img/photography/39-dancers-plaza.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/39-dancers-plaza.jpg" width="1000" height="750" alt="Dancers in swirling skirts in a lantern-lit plaza at night" loading="lazy" decoding="async"></a>
-      <a href="img/photography/40-kitchen.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/40-kitchen.jpg" width="1000" height="668" alt="A colorful kitchen wall of utensils above bowls of fresh produce" loading="lazy" decoding="async"></a>
-      <a href="img/photography/41-lemonade-stand.jpg" target="_blank" rel="noopener" style="--r:1.511"><img src="img/photography/thumbs/41-lemonade-stand.jpg" width="1000" height="662" alt="Two kids at a cardboard lemonade stand" loading="lazy" decoding="async"></a>
-      <a href="img/photography/42-balloon-burner.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/42-balloon-burner.jpg" width="1000" height="750" alt="Hot air balloon burners in the foreground and a balloon rising through morning fog" loading="lazy" decoding="async"></a>
-      <a href="img/photography/43-dog.jpg" target="_blank" rel="noopener" style="--r:1.497"><img src="img/photography/thumbs/43-dog.jpg" width="1000" height="668" alt="A black and white dog with one blue eye looking up" loading="lazy" decoding="async"></a>
-      <a href="img/photography/44-cat.jpg" target="_blank" rel="noopener" style="--r:1.499"><img src="img/photography/thumbs/44-cat.jpg" width="1000" height="667" alt="A tabby cat sitting by a fishing net with a kitten watching in the background" loading="lazy" decoding="async"></a>
-      <a href="img/photography/45-fire-juggler.jpg" target="_blank" rel="noopener" style="--r:1.333"><img src="img/photography/thumbs/45-fire-juggler.jpg" width="1000" height="750" alt="A man juggling flaming torches at night in front of a piano shop, snow on the ground" loading="lazy" decoding="async"></a>
-      <a href="img/photography/46-bonfire-dusk.jpg" target="_blank" rel="noopener" style="--r:0.668"><img src="img/photography/thumbs/46-bonfire-dusk.jpg" width="668" height="1000" alt="A tall bonfire against a purple dusk sky" loading="lazy" decoding="async"></a>
-      <a href="img/photography/47-bonfire-night.jpg" target="_blank" rel="noopener" style="--r:0.668"><img src="img/photography/thumbs/47-bonfire-night.jpg" width="668" height="1000" alt="A tall bonfire at night" loading="lazy" decoding="async"></a>
-    </div>
-  </section>
-
-  <section id="connection">
-    <h2>Connection</h2>
-    <p>If you'd like to say hello, you can find me on <a rel="me" href="https://www.linkedin.com/in/woodjmichael">linkedin</a> or <a rel="me" href="https://github.com/woodjmichael">github</a>.</p>
-  </section>
-
-  <div class="quotes">
-    <blockquote>
-      &ldquo;The first principle is that you must not fool yourself&mdash;and you are the easiest person to fool.&rdquo;
-      <cite>Richard Feynman</cite>
-    </blockquote>
-    <blockquote>
-      &ldquo;How we spend our days is, of course, how we spend our lives.&rdquo;
-      <cite>Annie Dillard</cite>
-    </blockquote>
-  </div>
-
+  <div id="content"></div>
+  <noscript><p>This page needs JavaScript to display. You can also read the <a href="content.md">plain text version</a>.</p></noscript>
 </main>
 
+<script src="vendor/marked/marked.umd.js"></script>
 <script>
 
-  // Highlight the current section in the menu.
+  // Build the page from content.md.
   (function () {
-    var links = {}, ids = ['work', 'research', 'photography', 'connection'],
-        bar = document.querySelector('.bar-inner');
-    ids.forEach(function (id) { links[id] = document.querySelector('.bar a[href="#' + id + '"]'); });
-    function update() {
-      var cur = null, y = window.scrollY + 200;
-      ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.offsetTop <= y) cur = id; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
-      ids.forEach(function (id) { links[id].classList.toggle('on', id === cur); });
-      // Slide the menu along with the page, ending at LinkedIn / GitHub.
-      var max = bar.scrollWidth - bar.clientWidth, h = document.documentElement;
-      var total = h.scrollHeight - h.clientHeight;
-      if (max > 0 && total > 0) bar.scrollLeft = Math.min(1, Math.max(0, window.scrollY / total)) * max;
+    var bar = document.getElementById('bar'), content = document.getElementById('content');
+
+    function el(tag, attrs, html) {
+      var e = document.createElement(tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (html != null) e.innerHTML = html;
+      return e;
     }
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
+
+    // "---" block at the top: "key: value" lines, plus "- [Label](url)" lines under "links:".
+    function frontMatter(src) {
+      var meta = { links: [] }, m = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(src);
+      if (!m) return { meta: meta, body: src };
+      m[1].split(/\r?\n/).forEach(function (line) {
+        var link = /^\s*-\s*\[(.+?)\]\((.+?)\)\s*$/.exec(line), kv = /^(\w+):\s*(.*)$/.exec(line);
+        if (link) meta.links.push({ label: link[1], href: link[2] });
+        else if (kv && kv[1] !== 'links') meta[kv[1]] = kv[2].trim();
+      });
+      return { meta: meta, body: src.slice(m[0].length) };
+    }
+
+    function slug(text, used) {
+      var s = text.toLowerCase().replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+      var out = s, n = 2;
+      while (used[out]) out = s + '-' + n++;
+      used[out] = true;
+      return out;
+    }
+
+    function render(tokens, links) {
+      tokens.links = links;
+      return marked.parser(tokens);
+    }
+
+    // Tidy up the HTML that comes out of the markdown.
+    function polish(section) {
+      // A paragraph of nothing but images becomes a gallery.
+      section.querySelectorAll('p').forEach(function (p) {
+        var imgs = p.querySelectorAll('img');
+        if (!imgs.length || p.textContent.trim()) return;
+        var g = el('div', { 'class': 'gallery' });
+        imgs.forEach(function (img) {
+          var full = img.getAttribute('src'), cut = full.lastIndexOf('/') + 1;
+          var a = el('a', { href: full, target: '_blank', rel: 'noopener' });
+          var t = el('img', { alt: img.alt, loading: 'lazy', decoding: 'async' });
+          a.style.setProperty('--r', 1.5);
+          t.onload = function () { if (t.naturalHeight) a.style.setProperty('--r', (t.naturalWidth / t.naturalHeight).toFixed(3)); };
+          t.onerror = function () { t.onerror = null; t.src = full; };   // no thumbnail: use the full photo
+          t.src = full.slice(0, cut) + 'thumbs/' + full.slice(cut);
+          a.appendChild(t); g.appendChild(a);
+        });
+        p.replaceWith(g);
+      });
+      // "**Label:** ..." paragraphs are the small grey ones.
+      section.querySelectorAll('p').forEach(function (p) {
+        var f = p.firstChild;
+        if (f && f.nodeName === 'STRONG' && /:$/.test(f.textContent.trim())) p.className = 'small';
+      });
+      // In a quote, a last line starting with a dash is the author.
+      section.querySelectorAll('blockquote').forEach(function (q) {
+        var last = q.lastElementChild;
+        if (last && last.nodeName === 'P' && /^\s*(\u2014|\u2013|--)/.test(last.textContent)) {
+          var c = el('cite', {}, last.innerHTML.replace(/^\s*(\u2014|\u2013|--)\s*/, ''));
+          last.replaceWith(c);
+        }
+      });
+      section.querySelectorAll('table').forEach(function (t) {
+        var w = el('div', { 'class': 'table-wrap' });
+        t.replaceWith(w); w.appendChild(t);
+      });
+    }
+
+    function build(src) {
+      var fm = frontMatter(src), meta = fm.meta;
+      if (meta.tagline) document.getElementById('tagline').textContent = meta.tagline;
+      if (meta.description) document.querySelector('meta[name="description"]').setAttribute('content', meta.description);
+
+      // "# Title" is the name at the top. Each "## Heading" starts a section;
+      // whatever comes before the first one is the intro.
+      var tokens = marked.lexer(fm.body), groups = [{ heading: null, tokens: [] }], titled = false;
+      tokens.forEach(function (t) {
+        if (t.type === 'heading' && t.depth === 1 && !titled) {
+          titled = true;
+          var name = document.getElementById('title');
+          name.innerHTML = marked.Parser.parseInline(t.tokens);
+          document.title = name.textContent;
+        }
+        else if (t.type === 'heading' && t.depth <= 2) groups.push({ heading: t, tokens: [] });
+        else groups[groups.length - 1].tokens.push(t);
+      });
+
+      var used = { top: true, story: true }, ids = [];
+      bar.innerHTML = ''; content.innerHTML = '';
+      groups.forEach(function (g) {
+        var section;
+        if (!g.heading) {
+          if (!g.tokens.some(function (t) { return t.type !== 'space' && t.type !== 'html'; })) return;
+          section = el('section', { id: 'story', 'class': 'story' });
+        } else {
+          var title = marked.Parser.parseInline(g.heading.tokens);
+          var id = slug(g.heading.text, used);
+          ids.push(id);
+          section = el('section', { id: id });
+          section.appendChild(el('h2', {}, title));
+          var link = el('a', { href: '#' + id }, title);
+          link.textContent = link.textContent;   // plain text in the menu
+          bar.appendChild(link);
+        }
+        section.insertAdjacentHTML('beforeend', render(g.tokens, tokens.links));
+        polish(section);
+        content.appendChild(section);
+      });
+
+      if (meta.links.length) {
+        if (ids.length) bar.appendChild(el('span', { 'class': 'sep', 'aria-hidden': 'true' }));
+        meta.links.forEach(function (l) {
+          var a = el('a', { href: l.href }); a.textContent = l.label;
+          if (/(linkedin|github)\.com/.test(l.href)) a.rel = 'me';
+          bar.appendChild(a);
+        });
+      }
+      menu(ids);
+      if (location.hash.length > 1) {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
+    }
+
+    // Highlight the current section in the menu.
+    function menu(ids) {
+      var links = {};
+      ids.forEach(function (id) { links[id] = bar.querySelector('a[href="#' + id + '"]'); });
+      function update() {
+        var cur = null, y = window.scrollY + 200;
+        ids.forEach(function (id) { var s = document.getElementById(id); if (s && s.offsetTop <= y) cur = id; });
+        if (ids.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
+        ids.forEach(function (id) { links[id].classList.toggle('on', id === cur); });
+        // Slide the menu along with the page, ending at LinkedIn / GitHub.
+        var max = bar.scrollWidth - bar.clientWidth, h = document.documentElement;
+        var total = h.scrollHeight - h.clientHeight;
+        if (max > 0 && total > 0) bar.scrollLeft = Math.min(1, Math.max(0, window.scrollY / total)) * max;
+      }
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      addEventListener('load', update);
+      update();
+    }
+
+    fetch('content.md', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(build)
+      .catch(function (e) {
+        content.innerHTML = '<section><p>Sorry, the page content could not be loaded. Here is the <a href="content.md">plain text version</a>.</p></section>';
+        console.error(e);
+      });
   })();
 
   // The original spark.
