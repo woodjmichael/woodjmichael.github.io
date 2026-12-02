@@ -9,11 +9,11 @@ links:
 
 # Michael Wood
 
-Swish thump, swish thump. Cold air becomes visible breath. Dry snow and a green tea smell to this forest.
+Swish thump, swish thump. Air becomes breath. Dry snow and a green tea smell to this forest. 
 
 While backcountry ski touring I quite literally have hours to think about Ted Chiang short stories, error distributions, and what we're going to do about all this climate change. And sandwiches.
 
-I've been working on sticky problems in renewable energy for 20 years. I don't have any magical solution, but I've learned that I can move mountains with good training, setting a solid but sustainable pace, and talking through everything with my super competent peers.
+I've been working on sticky problems in renewable energy for 20 years. I don't have any magical solution, but I've learned that we can move mountains with good training, setting a solid but sustainable pace, and being really intentional about talking through everything together.
 
 Also by having fun. I love what I do.
 
@@ -21,13 +21,13 @@ Also by having fun. I love what I do.
 
 **muGrid Analytics**, Golden CO. Senior Engineer. Microgrid design, load forecasting and dispatch optimization, for remote towns, campuses and everything between.
 
-**Before that:** solar trackers at Solaflect Energy in Vermont, village microhydro turbines in Rwanda, and a assisstant engineer aboard the Semester at Sea sailing tall ship.
+**Before that:** solar trackers at Solaflect Energy in Vermont, village microhydro turbines in Rwanda, and assisstant engineer aboard the Semester at Sea tall ship (sailing).
 
-**Education:** PhD at Politecnico di Milano on forecasting and energy management. Bachelor's at Dartmouth College for electrical engineering.
+**Education:** PhD at Politecnico di Milano (Polytechnic of Milan) on forecasting and energy management. Bachelor's at Dartmouth College for electrical engineering.
 
 **Tools:** Python (pandas, TensorFlow, Pyomo), Generative AI (Claude code), PowerWorld, System Advisor Model, QGIS, soldering iron, sewing machine. English native, Italian professional.
 
-My [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyPIlUZNbY9Pzc/edit?usp=drivesdk) and [linkedin](https://www.linkedin.com/in/woodjmichael) have more detail of course.
+More: [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyPIlUZNbY9Pzc/edit?usp=drivesdk) and [linkedin](https://www.linkedin.com/in/woodjmichael)
 
 ## Research
 
@@ -41,54 +41,53 @@ My [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyP
 
 ## Photography
 
-![A skier carving through deep powder snow in a cloud of spray](img/photography/skiing-powder.jpg)
-![Skier in deep powder among bare birch trees](img/photography/ski-trees.jpg)
-![Skier buried in a cloud of powder](img/photography/ski-powder-face.jpg)
-![Skier throwing powder among snowy pines](img/photography/ski-pine-spray.jpg)
-![Skier carving a powder turn on a sunlit slope under a low sun](img/photography/ski-sunburst.jpg)
-![Skier kicking up powder below a rocky ridge](img/photography/ski-ridge-spray.jpg)
-![A skier dropping into a powder chute between rust-colored rocks while a friend films from above](img/photography/ski-rocky-face.jpg)
-![A laughing skier half buried in fresh powder, goggles and hat caked with snow](img/photography/ski-laughing.jpg)
-![A skier in powder on a steep, sunlit slope among pines with a misty valley behind](img/photography/ski-misty-slope.jpg)
-![Three ski tourers skinning up a snowy slope in a whiteout](img/photography/ski-skinning.jpg)
-![Two skiers in a piggyback pose, edited onto the surface of the moon with Earth rising behind](img/photography/ski-moon.jpg)
-![Two people on a rocky summit at sunrise, with layers of hazy mountains and a lake below](img/photography/summit-sunrise.jpg)
-![A smiling man in a blue down jacket and hood with snowy peaks behind him](img/photography/summit-portrait.jpg)
-
-![Bare aspen trees in silhouette against a blue and violet dusk sky, snowy ridge below](img/photography/aspens-dusk.jpg)
-![A timber woodshed under a huge cap of snow in a snowy forest](img/photography/snow-hut.jpg)
-![A man in a hood wearing a lichen mustache in a snowy forest](img/photography/lichen-mustache.jpg)
-![Mirrored sunglasses on a striped beanie, reflecting a climbing wall](img/photography/sunglasses.jpg)
-![Black and white view of a still alpine lake reflecting a jagged peak and dark pines](img/photography/mountain-lake-bw.jpg)
-![A meadow of orange, yellow and purple wildflowers below a snow-streaked peak](img/photography/wildflowers.jpg)
-![Red berries on a branch glowing in low sun](img/photography/berries.jpg)
-![Someone swinging on a rope over a turquoise lagoon, framed by leaning palm trees](img/photography/rope-swing.jpg)
-![A pickup truck passing a shed built from a shipping container](img/photography/pickup-truck.jpg)
-![A woman paddling a red kayak with a happy dog in a life vest](img/photography/kayak-dog.jpg)
-![Kites over the sea at sunset, with kitesurfers in the shallows](img/photography/kitesurfing.jpg)
-![Dark clouds edged in orange over the sea at sunset](img/photography/sunset-clouds.jpg)
-![Flower petals floating on dark blue water](img/photography/flower-petals.jpg)
-![Climbing the rigging next to a sail](img/photography/rigging.jpg)
-![Crew on the deck of a sailing ship, one holding a sextant, another playing guitar](img/photography/deck-sextant.jpg)
-![Nautical charts on a table in a patch of sunlight, with a brass weight](img/photography/nautical-chart.jpg)
-![A campervan and a family dinner on a rocky shore at sunset](img/photography/campervan-cove.jpg)
-![A narrow canal lined with weathered brick buildings and reflections](img/photography/canal.jpg)
-![A man in a vest leaning on a big open wooden door](img/photography/wooden-door.jpg)
-![Hazy sunset light over tiled rooftops and rolling hills](img/photography/rooftops-sunset.jpg)
-![Shafts of light breaking through dark clouds over misty hills](img/photography/sky-rays.jpg)
-![A person leaping in silhouette against the sun at a hilltop viewpoint](img/photography/jump-silhouette.jpg)
-![Peeling blue double doors with iron grilles and a climbing vine](img/photography/blue-doors.jpg)
-![A bright blue house and a red house under tile roofs against a clear sky, with a pigeon in flight](img/photography/blue-red-houses.jpg)
-![Dancers in swirling skirts in a lantern-lit plaza at night](img/photography/dancers-plaza.jpg)
-![A colorful kitchen wall of utensils above bowls of fresh produce](img/photography/kitchen.jpg)
-![Two kids at a cardboard lemonade stand](img/photography/lemonade-stand.jpg)
-![Hot air balloon burners in the foreground and a balloon rising through morning fog](img/photography/balloon-burner.jpg)
-![A black and white dog with one blue eye looking up](img/photography/dog.jpg)
-![A tabby cat sitting by a fishing net with a kitten watching in the background](img/photography/cat.jpg)
-![A man juggling flaming torches at night in front of a piano shop, snow on the ground](img/photography/fire-juggler.jpg)
-![A tall bonfire against a purple dusk sky](img/photography/bonfire-dusk.jpg)
-![A tall bonfire at night](img/photography/bonfire-night.jpg)
-![A person in silhouette reflected in a window over a snowy peak at sunset](img/photography/window-reflection.jpg)
+![Italian powder skiing on a bluebird day (2022, Livigno, Lombardy, Italy)](img/photography/skiing-powder.jpg)
+![Skiing the trees because there's nothing else to see (Rogers Pass, Canada)](img/photography/ski-pine-spray.jpg)
+![When your subject is not just a phenomenal skier but a photographer too (Alta, Utah, USA)](img/photography/ski-sunburst.jpg)
+![Dropping! (Alta, Utah, USA)](img/photography/ski-rocky-face.jpg)
+![Failing is always an option (Rogers Pass, Canada)](img/photography/ski-laughing.jpg)
+![Hut trips are the best (Sun Valley, Idaho, USA)](img/photography/ski-misty-slope.jpg)
+![Hut-to-hut trips are the best (Rotondohutte, Switzerland)](img/photography/ski-skinning.jpg)
+![If this man tells you eat an unknown substance, don't (Kiroro, Hokkaido, Japan)](img/photography/ski-trees.jpg)
+![Focusing in this environment was very difficult (Kiroro, Hokkaido, Japan)](img/photography/ski-powder-face.jpg)
+![Not actually that impressive but the photo works? (Pescegallo, Lombardy, Italy)](img/photography/ski-ridge-spray.jpg)
+![I did this in two seconds and then decided I really liked it (Luna)](img/photography/ski-moon.jpg)
+![The views above lake como are stellar (Grigna Settentrionale, Lombardy, Italy)](img/photography/summit-sunrise.jpg)
+![It's a basic portrait, but somehow decent (Monte Bianco, Italy)](img/photography/summit-portrait.jpg)
+![This was a very early photo that needed a better lens, but I like it too much (Little Cottonwood Canyon, Utah, USA)](img/photography/aspens-dusk.jpg)
+![They're harder to push off than you'd think (Rogers Pass, British Columbia, Canada)](img/photography/snow-hut.jpg)
+![I do like this photo (Snoqualamie Pass, Washington, USA)](img/photography/lichen-mustache.jpg)
+![Keep looking (Dartmouth College, New Hampshire, USA)](img/photography/sunglasses.jpg)
+![This is easy but also very satisfying (The Enchantments, Washington, USA)](img/photography/mountain-lake-bw.jpg)
+![Hard to take bad photos here (Mount Hood, Oregon, USA)](img/photography/wildflowers.jpg)
+![(Mount Hood, Oregon, USA)](img/photography/berries.jpg)
+![I don't think more than 100 people have been to this rope swing this century (Palmyra Atoll)](img/photography/rope-swing.jpg)
+![When your students are cooler than you are (Kiribati)](img/photography/pickup-truck.jpg)
+![Happiness is a dog (Richardson Lake, Maine, USA)](img/photography/kayak-dog.jpg)
+![It's harder than it looks (Cartagena, Colombia)](img/photography/kitesurfing.jpg)
+![This works black and white too but the green is something else (Pacific Ocean near Honolulu, Hawaii, USA)](img/photography/sunset-clouds.jpg)
+![Possibly from a funeral (Big Island, Hawaii, USA)](img/photography/flower-petals.jpg)
+![Aloft (Pacific Ocean south of Hawaii, USA)](img/photography/rigging.jpg)
+![Not a vertical line and yet (Pacific Ocean south of Hawaii, USA)](img/photography/deck-sextant.jpg)
+![I like this a lot (Pacific Ocean south of Hawaii, USA)](img/photography/nautical-chart.jpg)
+![They grow up fast (Porto Pollo, Sardinia, Italy)](img/photography/campervan-cove.jpg)
+![It's hard to take bad photos here (Venice, Italy)](img/photography/canal.jpg)
+![This man saves people (Venice, Italy)](img/photography/wooden-door.jpg)
+![Sometimes the photo does exactly the right amount of justice (Perugia, Italy)](img/photography/rooftops-sunset.jpg)
+![This should be cropped (Perugia, Italy)](img/photography/sky-rays.jpg)
+![Happiness is an Italian boy seeing his mom again (Perugia, Italy)](img/photography/jump-silhouette.jpg)
+![I like the unexpected depth (Cartagena, Colombia)](img/photography/blue-doors.jpg)
+![Timing, before I knew about burst (Cartagena, Italy)](img/photography/blue-red-houses.jpg)
+![It's also hard to take bad photos here (Cartagena, Colombia)](img/photography/dancers-plaza.jpg)
+![Simple, fresh ingredients (Florence, Italy)](img/photography/kitchen.jpg)
+![I still can't believe this happened to me in real life.. and I botched the focus (White River Junction, Vermont, USA)](img/photography/lemonade-stand.jpg)
+![Up! (Post Mills, Vermont, USA)](img/photography/balloon-burner.jpg)
+![Happiness is a dog 2 (Seattle, Washington, USA)](img/photography/dog.jpg)
+![Pay your models (Piraeus, Greece)](img/photography/cat.jpg)
+![How did I forget to rotate this (White River Junction, Vermont, USA)](img/photography/fire-juggler.jpg)
+![This got out of hand (Bethel, Vermont, USA)](img/photography/bonfire-dusk.jpg)
+![Do you see a dragon? I see a dragon (Bethel, Vermont, USA)](img/photography/bonfire-night.jpg)
+![I like this photo a lot (Grigna Settentrionale, Lombardy, Italy)](img/photography/window-reflection.jpg)
 
 ## Connection
 
