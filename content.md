@@ -41,7 +41,7 @@ More: [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0V
 
 ## Photography
 
-![Italian powder skiing on a bluebird day (2022, Livigno, Lombardy, Italy)](img/photography/skiing-powder.jpg)
+![Italian powder skiing on a bluebird day (Livigno, Lombardy, Italy)](img/photography/skiing-powder.jpg)
 ![Skiing the trees because there's nothing else to see (Rogers Pass, Canada)](img/photography/ski-pine-spray.jpg)
 ![When your subject is not just a phenomenal skier but a photographer too (Alta, Utah, USA)](img/photography/ski-sunburst.jpg)
 ![Dropping! (Alta, Utah, USA)](img/photography/ski-rocky-face.jpg)
