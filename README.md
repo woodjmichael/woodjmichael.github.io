@@ -22,6 +22,25 @@ edit it, commit, push.
 - Tables, *italics*, **bold**, lists, [links](https://example.com) and
   `code` all work as normal markdown.
 
+## The blog
+
+`blog.html` shows the posts written in `blog.md`. The top bar is the same
+as the home page; the "Blog" entry in it is the `- [Blog](blog.html)` line in
+the `content.md` links.
+
+- Every `# Heading` in `blog.md` starts a new post and adds it to the list on
+  the left. Put the newest post at the top of the file.
+- A line in italics straight after the title, like `*July 2024 · Names*`, is
+  the byline. The list on the left shows the part before the first ` · `.
+- Inside a post, `##` is a section, `###` a sub-section, `####` below that.
+- Math is LaTeX: `$y_f - y_t$` inline, or `$$ ... $$` on its own lines for a
+  displayed equation (`\tag{1}` numbers it). Write `\$` for a dollar sign.
+- An image alone in its paragraph becomes a figure, and the text in `[ ]` is
+  its caption. Post images live in `img/blog/`.
+- A post's address is `blog.html#` plus its title in lower case with dashes.
+
+Math is drawn by KaTeX, kept in `vendor/katex`.
+
 ## How it is put together
 
 `index.html` holds the styling and a script that loads `content.md` in the
