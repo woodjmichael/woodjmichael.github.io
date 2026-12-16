@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Blog · Michael Wood</title>
+  <meta name="description" content="Writing by Michael Wood on renewable energy, forecasting, and optimization.">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --bg-glass: rgba(250, 248, 244, .86);
+      --fg: #1f1d1a;
+      --muted: #7a746b;
+      --line: #e4dfd6;
+      --accent: #c2410c;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14130f;
+        --bg-glass: rgba(20, 19, 15, .86);
+        --fg: #ece8df;
+        --muted: #8f897d;
+        --line: #2a2822;
+        --accent: #f59e42;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 1.0625rem/1.7 var(--serif);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color .2s, color .2s; }
+    a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    /* sticky menu, same as the home page */
+    .bar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg-glass);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar-inner {
+      max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; gap: 1.3rem;
+      overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+      font: .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+    }
+    .bar-inner::-webkit-scrollbar { display: none; }
+    .bar a { text-decoration: none; padding: 1.15rem 0 1.05rem; border-bottom: 1px solid transparent; color: var(--muted); }
+    .bar a:hover, .bar a.on { color: var(--fg); }
+    .bar a.on { border-bottom-color: var(--accent); }
+    .bar .sep { width: 1px; height: 1rem; background: var(--line); flex: none; }
+
+    /* layout: post list on the left, the post on the right */
+    .layout {
+      max-width: 80rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem;
+      display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem;
+    }
+    .posts { position: sticky; top: 5.5rem; align-self: start; max-height: calc(100vh - 7rem); overflow-y: auto; }
+    .posts h2 { font: 600 .75rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: .4rem 0 1.2rem; }
+    .posts ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+    .posts li { margin: 0; }
+    .posts a { display: block; padding: .55rem 0 .55rem 1rem; margin-left: -1px; border-left: 1px solid transparent; text-decoration: none; color: var(--muted); font-size: .95rem; line-height: 1.4; }
+    .posts a:hover { color: var(--fg); }
+    .posts a.on { color: var(--fg); border-left-color: var(--accent); }
+    .posts small { display: block; font: .7rem/1.4 var(--sans); letter-spacing: .06em; margin-top: .3rem; color: var(--muted); }
+
+    article { max-width: 46rem; min-width: 0; }
+    article h1 { font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .8rem; }
+    article .byline { color: var(--muted); font-style: italic; margin: 0 0 2.2rem; }
+    article .byline em { font-style: inherit; }
+    article h2 { font: 600 .75rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 3.5rem 0 1.4rem; display: flex; align-items: center; gap: 1rem; }
+    article h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    article h3 { font: 600 1.2rem/1.3 var(--serif); margin: 2.4rem 0 .8rem; }
+    article h4 { font: 600 .8rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 .6rem; }
+    article h5, article h6 { font: italic 600 1rem/1.4 var(--serif); margin: 1.6rem 0 .5rem; }
+    p { margin: 0 0 1.2rem; }
+    article ul, article ol { padding-left: 1.4rem; margin: 0 0 1.2rem; }
+    article li { margin-bottom: .45rem; }
+    article li::marker { color: var(--muted); }
+    .small { font-size: .92rem; color: var(--muted); }
+    .small strong { color: var(--fg); font-weight: 600; }
+
+    figure { margin: 2rem 0; }
+    figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
+    @media (prefers-color-scheme: dark) { figure img { filter: brightness(.92); } }
+    figcaption { font: .78rem/1.5 var(--sans); color: var(--muted); text-align: center; margin-top: .7rem; }
+    article img { max-width: 100%; height: auto; }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 1.6rem; }
+    table { border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+    th, td { text-align: left; padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font: 600 .7rem/1.3 var(--sans); letter-spacing: .06em; color: var(--muted); }
+    th[align="right"], td[align="right"] { text-align: right; }
+    td:first-child, th:first-child { white-space: nowrap; }
+    td strong { color: var(--accent); }
+
+    .katex { font-size: 1.05em; position: relative; }   /* keeps KaTeX's hidden MathML inside scrolling tables */
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; margin: 1.6rem 0; }
+
+    blockquote { margin: 0 0 1.2rem; padding-left: 1.2rem; border-left: 2px solid var(--line); color: var(--muted); font-style: italic; }
+    code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--line); padding: .1em .35em; border-radius: 3px; }
+    pre { overflow-x: auto; background: var(--line); padding: 1rem; border-radius: 4px; margin: 0 0 1.2rem; }
+    pre code { background: none; padding: 0; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+    .pager { display: flex; justify-content: space-between; gap: 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font: .72rem/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+    .pager a { text-decoration: none; color: var(--muted); }
+    .pager a:hover { color: var(--fg); }
+    .pager .next { margin-left: auto; text-align: right; }
+
+    @media (max-width: 52rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; }
+      .posts { position: static; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- The posts on this page live in blog.md: each "# Heading" there is a post. Edit that file, not this one. -->
+<nav class="bar" aria-label="Sections">
+  <div class="bar-inner" id="bar"></div>
+</nav>
+
+<div class="layout">
+  <nav class="posts" aria-label="Posts">
+    <h2>Posts</h2>
+    <ol id="posts"></ol>
+  </nav>
+  <article id="post" aria-live="polite"></article>
+</div>
+<noscript><p style="text-align:center">This page needs JavaScript to display. You can also read the <a href="blog.md">plain text version</a>.</p></noscript>
+
+<script src="vendor/marked/marked.umd.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script>
+(function () {
+  var bar = document.getElementById('bar'), list = document.getElementById('posts'), article = document.getElementById('post');
+  var posts = [];
+
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function slug(text, used) {
+    var s = text.toLowerCase().replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    var out = s, n = 2;
+    while (used[out]) out = s + '-' + n++;
+    used[out] = true;
+    return out;
+  }
+
+  // ---- Top bar: the same menu as the home page, built from content.md ----
+  function frontMatter(src) {
+    var meta = { links: [] }, m = /^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(src);
+    if (!m) return { meta: meta, body: src };
+    m[1].split(/\r?\n/).forEach(function (line) {
+      var link = /^\s*-\s*\[(.+?)\]\((.+?)\)\s*$/.exec(line);
+      if (link) meta.links.push({ label: link[1], href: link[2] });
+    });
+    return { meta: meta, body: src.slice(m[0].length) };
+  }
+
+  function buildBar(src) {
+    var fm = frontMatter(src), used = { top: true, story: true }, any = false;
+    marked.lexer(fm.body).forEach(function (t) {
+      if (t.type === 'heading' && t.depth === 2) {
+        var a = el('a', { href: 'index.html#' + slug(t.text, used) }, marked.Parser.parseInline(t.tokens));
+        a.textContent = a.textContent;
+        bar.appendChild(a); any = true;
+      }
+    });
+    if (fm.meta.links.length) {
+      if (any) bar.appendChild(el('span', { 'class': 'sep', 'aria-hidden': 'true' }));
+      fm.meta.links.forEach(function (l) {
+        var a = el('a', { href: l.href }); a.textContent = l.label;
+        if (/(linkedin|github)\.com/.test(l.href)) a.rel = 'me';
+        if (/(^|\/)blog\.html/.test(l.href)) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
+        bar.appendChild(a);
+      });
+    }
+    var on = bar.querySelector('a.on');   // keep "Blog" in view on narrow screens
+    if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2;
+  }
+
+  // ---- Math: $inline$ and $$display$$, rendered with KaTeX ----
+  // The math is lifted out before the markdown is read (so * and _ inside it
+  // are left alone) and put back afterwards. \$ is a plain dollar sign.
+  var math = [];
+  function liftMath(src) {
+    return src.replace(/(```[\s\S]*?```|`[^`\n]+`)|\\\$|\$\$([\s\S]+?)\$\$|\$(?=\S)((?:\\.|[^$\\\n])*?(?:\\.|[^\s\\$]))\$(?!\d)/g,
+      function (all, code, display, inline) {
+        if (code || (display == null && inline == null)) return all;
+        math.push({ tex: display != null ? display : inline, display: display != null });
+        return 'KATEXMATH' + (math.length - 1) + 'X';
+      });
+  }
+  function dropMath(html) {
+    return html.replace(/KATEXMATH(\d+)X/g, function (all, i) {
+      var m = math[+i];
+      try { return katex.renderToString(m.tex, { displayMode: m.display, throwOnError: false }); }
+      catch (e) { return m.tex; }
+    });
+  }
+
+  // ---- Tidy the HTML of one post ----
+  function polish(root) {
+    // A paragraph holding just one image becomes a figure, with the [ ] text as its caption.
+    root.querySelectorAll('p').forEach(function (p) {
+      var img = p.querySelector('img');
+      if (!img || p.children.length !== 1 || p.textContent.trim()) return;
+      var f = el('figure');
+      img.loading = 'lazy'; img.decoding = 'async';
+      f.appendChild(img);
+      if (img.alt) f.appendChild(el('figcaption', {}, '')).textContent = img.alt;
+      p.replaceWith(f);
+    });
+    // "**Label:** ..." paragraphs are the small grey ones.
+    root.querySelectorAll('p').forEach(function (p) {
+      var f = p.firstChild;
+      if (f && f.nodeName === 'STRONG' && /:$/.test(f.textContent.trim())) p.className = 'small';
+    });
+    root.querySelectorAll('table').forEach(function (t) {
+      var w = el('div', { 'class': 'table-wrap' });
+      t.replaceWith(w); w.appendChild(t);
+    });
+    root.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+  }
+
+  // ---- Split blog.md into posts: every "# Heading" starts one ----
+  function build(src) {
+    src = liftMath(src);
+    var tokens = marked.lexer(src), used = {}, cur = null;
+    tokens.forEach(function (t) {
+      if (t.type === 'heading' && t.depth === 1) {
+        cur = { title: marked.Parser.parseInline(t.tokens), text: t.text, tokens: [] };
+        cur.id = slug(t.text.replace(/KATEXMATH\d+X/g, ''), used);
+        posts.push(cur);
+      } else if (cur) cur.tokens.push(t);
+    });
+    posts.forEach(function (p) {
+      p.tokens.links = tokens.links;
+      // A first line that is all in italics is the byline / date, also shown in the list.
+      var first = p.tokens.filter(function (t) { return t.type !== 'space'; })[0];
+      if (first && first.type === 'paragraph' && first.tokens.length === 1 && first.tokens[0].type === 'em') {
+        p.byline = first;
+        p.tokens.splice(p.tokens.indexOf(first), 1);
+      }
+      var li = el('li'), a = el('a', { href: '#' + p.id }, dropMath(p.title));
+      // The list shows the byline up to its first " · " (usually the date).
+      if (p.byline) a.appendChild(el('small', {}, dropMath(marked.Parser.parseInline(p.byline.tokens[0].tokens)).split(' · ')[0]));
+      li.appendChild(a); list.appendChild(li);
+      p.link = a;
+    });
+    show();
+    addEventListener('hashchange', show);
+  }
+
+  function show() {
+    if (!posts.length) { article.innerHTML = '<p>No posts yet.</p>'; return; }
+    var id = decodeURIComponent(location.hash.slice(1)), i = 0;
+    posts.forEach(function (p, n) { if (p.id === id) i = n; });
+    var p = posts[i];
+    posts.forEach(function (q) { q.link.classList.toggle('on', q === p); q.link.removeAttribute('aria-current'); });
+    p.link.setAttribute('aria-current', 'page');
+
+    var html = '<h1>' + p.title + '</h1>';
+    if (p.byline) html += '<p class="byline">' + marked.Parser.parseInline(p.byline.tokens) + '</p>';
+    html += marked.parser(p.tokens);
+    article.innerHTML = dropMath(html);
+    polish(article);
+
+    // Newer / older links at the bottom (posts are listed newest first).
+    var pager = el('nav', { 'class': 'pager', 'aria-label': 'More posts' });
+    if (posts[i - 1]) pager.appendChild(el('a', { href: '#' + posts[i - 1].id, 'class': 'prev' }, '&larr; Newer'));
+    if (posts[i + 1]) pager.appendChild(el('a', { href: '#' + posts[i + 1].id, 'class': 'next' }, 'Older &rarr;'));
+    if (pager.children.length) article.appendChild(pager);
+
+    var tmp = el('div', {}, p.title);
+    document.title = tmp.textContent + ' · Michael Wood';
+    if (id) scrollTo(0, 0);
+  }
+
+  fetch('content.md', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(buildBar)
+    .catch(function () {});
+
+  fetch('blog.md', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(build)
+    .catch(function (e) {
+      article.innerHTML = '<p>Sorry, the posts could not be loaded. Here is the <a href="blog.md">plain text version</a>.</p>';
+      console.error(e);
+    });
+})();
+</script>
+</body>
+</html>
