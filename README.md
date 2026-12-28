@@ -7,6 +7,11 @@ edit it, commit, push.
 
 - The block between the `---` lines at the top sets the tagline and the
   search description.
+- `banner:` there puts a photo across the top, behind your name and tagline.
+  `banner_position:` chooses what stays in view when it is cropped (left-right,
+  then top-bottom, like `70% 50%`), `banner_crop: 10% 40%` cuts that much off
+  the top and bottom of the photo, `banner_alt:` is its hover text. Delete
+  the `banner:` line for no photo.
 - `# Title` is the name at the top of the page. Use it once.
 - Text between the title and the first `## Heading` is the intro.
 - Every `## Heading` starts a new section and adds it to the top bar.
@@ -74,6 +79,11 @@ the system setting.
 `index.html` holds the styling and a script that loads `content.md` in the
 browser and renders it with `libraries/marked`. `.nojekyll` tells GitHub Pages
 to serve `content.md` as it is.
+
+## Look
+
+Bold text takes the accent colour and links have a faint accent underline, on
+every page except `data.html` and `forecast.html`.
 
 ## Preview
 

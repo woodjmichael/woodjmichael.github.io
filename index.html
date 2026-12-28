@@ -37,8 +37,20 @@
       -webkit-font-smoothing: antialiased;
       transition: background .3s, color .3s;
     }
-    main { max-width: 80rem; margin: 0 auto; padding: 4rem 1.5rem 4rem; }
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color .2s, color .2s; }
+    main { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    /* name and tagline; with "banner:" set in content.md they sit on the photo */
+    .hero-text { max-width: 80rem; margin: 0 auto; padding: 4rem 1.5rem 0; }
+    .has-banner { position: relative; aspect-ratio: 3; min-height: 13rem; max-height: 40rem; width: 100%; overflow: hidden; background: #0e2238; }
+    .has-banner > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .has-banner::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(6, 14, 26, .82) 0, rgba(6, 14, 26, .45) 28%, rgba(6, 14, 26, 0) 55%); }
+    .has-banner .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-top: 0; padding-bottom: 0; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .45); pointer-events: none; }
+    .has-banner h1 { margin: 0 0 -.1em; line-height: .9; }
+    .has-banner h1 button { color: #e6a100; pointer-events: auto; }
+    .has-banner + main .tagline { padding-top: .9rem; }
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent); text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color .2s, color .2s; }
+    strong, b { color: var(--accent); }
     a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     ::selection { background: var(--accent); color: var(--bg); }
@@ -73,7 +85,7 @@
     p { margin: 0 0 1.2rem; }
 
     /* load curve */
-    .curve { margin: 2.5rem 0 0; color: var(--muted); }
+    .curve { margin: 2.2rem 0 0; color: var(--muted); }
     .curve svg { width: 100%; height: 56px; display: block; overflow: visible; }
     .curve path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
     .curve .actual { stroke: var(--fg); stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.6s .3s ease forwards; }
@@ -83,13 +95,14 @@
     @keyframes fade { to { opacity: 1; } }
 
     section { margin-top: 4.5rem; }
+    #content > .story:first-child { margin-top: 2.5rem; }
     h2 { font: .75rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 1.6rem; display: flex; align-items: center; gap: 1rem; }
     h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     .story p { font-size: 1.15rem; line-height: 1.75; }
 
     .small { font-size: .95rem; color: var(--muted); }
-    .small b { color: var(--fg); font-weight: 600; }
+    .small b { font-weight: 600; }
 
     .gallery { display: flex; flex-wrap: wrap; gap: .9rem; }
     .gallery::after { content: ""; flex-grow: 10000; }
@@ -139,18 +152,21 @@
   <div class="bar-inner" id="bar"></div>
 </nav>
 
-<main id="top">
-  <header>
+<header class="hero has-banner" id="hero">
+  <div class="hero-text">
     <h1><span id="title">Michael Wood</span><button id="spark" aria-label="Make a spark" title="Go on, touch both terminals">.</button></h1>
-    <p class="tagline" id="tagline"></p>
+  </div>
+</header>
 
-    <figure class="curve" aria-hidden="true">
+<main id="top">
+  <p class="tagline" id="tagline"></p>
+  <figure class="curve" aria-hidden="true">
       <svg viewBox="0 0 600 56" preserveAspectRatio="none">
         <path class="actual" d="M0,38 C30,40 50,44 80,42 C110,40 130,22 170,18 C210,14 230,30 260,28 C290,26 300,10 340,8 C380,6 400,24 430,30"/>
         <path class="forecast" d="M430,30 C460,36 480,20 520,16 C550,13 575,30 600,34"/>
       </svg>
     </figure>
-  </header>
+
 
   <div id="content"></div>
   <noscript><p>This page needs JavaScript to display. You can also read the <a href="content.md">plain text version</a>.</p></noscript>
@@ -239,6 +255,22 @@
     function build(src) {
       var fm = frontMatter(src), meta = fm.meta;
       if (meta.tagline) document.getElementById('tagline').textContent = meta.tagline;
+      // "banner: path/to/photo.jpg" at the top of content.md puts a photo behind the name.
+      var hero = document.getElementById('hero');
+      hero.classList.toggle('has-banner', !!meta.banner);
+      if (meta.banner) {
+        var photo = el('img', { src: meta.banner, alt: meta.banner_alt || '', title: meta.banner_alt || '' });
+        photo.style.objectPosition = meta.banner_position || 'center';
+        // "banner_crop: 10% 40%" cuts that much off the top and bottom of the photo.
+        var cut = (meta.banner_crop || '').match(/[\d.]+/g) || [];
+        var top = (+cut[0] || 0) / 100, keep = 1 - top - (+cut[1] || 0) / 100;
+        if (keep > 0 && keep <= 1) {
+          photo.style.height = 100 / keep + '%';
+          photo.style.top = -100 * top / keep + '%';
+          photo.onload = function () { hero.style.aspectRatio = photo.naturalWidth / (photo.naturalHeight * keep); };
+        }
+        hero.insertBefore(photo, hero.firstChild);
+      }
       if (meta.description) document.querySelector('meta[name="description"]').setAttribute('content', meta.description);
 
       // "# Title" is the name at the top. Each "## Heading" starts a section;

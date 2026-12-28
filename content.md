@@ -1,6 +1,10 @@
 ---
 tagline: Full stack renewable energy engineer. Lecco, Italy & Vermont.
 description: Michael Wood — renewable energy engineer in Lecco, Italy. Microgrids, forecasting, and optimal dispatch.
+banner: img/photography/window-reflection.jpg
+banner_crop: 10% 40%
+banner_position: 70% 50%
+banner_alt: I like this photo a lot (Grigna Settentrionale, Lombardy, Italy)
 ---
 
 # Michæl Wood
@@ -15,13 +19,21 @@ Also by having fun. I love what I do.
 
 ## Work & Education
 
-**muGrid Analytics**, Golden CO. Senior Engineer. Microgrid design, load forecasting and dispatch optimization, for remote towns, campuses and everything between.
+### muGrid Analytics, Golden CO. Senior Engineer.
 
-**Before that:** solar trackers at Solaflect Energy in Vermont, village microhydro turbines in Rwanda, and assisstant engineer aboard the Semester at Sea tall ship (sailing).
+Microgrid design, load forecasting and dispatch optimization, for remote towns, campuses and everything between.
 
-**Education:** PhD at Politecnico di Milano (Polytechnic of Milan) on forecasting and energy management. Bachelor's at Dartmouth College for electrical engineering.
+### Before that..
 
-**Tools:** Python (pandas, TensorFlow, Pyomo), Generative AI (Claude code), PowerWorld, System Advisor Model, QGIS, soldering iron, sewing machine. English native, Italian professional.
+Dual-axis solar heliostats and PV trackers at Solaflect Energy in Vermont, village microhydro turbines in Rwanda, and assisstant engineer aboard the Semester at Sea tall ship (sailing).
+
+### Education
+
+PhD at Politecnico di Milano (Polytechnic of Milan) on forecasting and energy management. Bachelor's at Dartmouth College for electrical engineering.
+
+### Skills
+
+Python (pandas, TensorFlow, Pyomo), Generative AI (Claude code), PowerWorld, System Advisor Model, QGIS, soldering iron, sewing machine. English native, Italian professional.
 
 More on [LinkedIn](https://www.linkedin.com/in/woodjmichael). 
 
@@ -83,7 +95,6 @@ More on [LinkedIn](https://www.linkedin.com/in/woodjmichael).
 ![How did I forget to rotate this (White River Junction, Vermont, USA)](img/photography/fire-juggler.jpg)
 ![This got out of hand (Bethel, Vermont, USA)](img/photography/bonfire-dusk.jpg)
 ![Do you see a dragon? I see a dragon (Bethel, Vermont, USA)](img/photography/bonfire-night.jpg)
-![I like this photo a lot (Grigna Settentrionale, Lombardy, Italy)](img/photography/window-reflection.jpg)
 
 ## Connection
 
