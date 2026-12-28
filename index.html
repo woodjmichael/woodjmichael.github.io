@@ -287,11 +287,34 @@
       }
       addPageLinks(bar);
       menu(ids);
-      if (location.hash.length > 1) {
-        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        if (target) target.scrollIntoView();
-      }
+      if (location.hash.length > 1) goTo(decodeURIComponent(location.hash.slice(1)));
     }
+
+    // Photos load late and push everything below them further down, so after a
+    // jump to a section keep it in place until you scroll or click elsewhere.
+    var pinned = null;
+    function goTo(id) {
+      pinned = document.getElementById(id);
+      if (!pinned) return;
+      content.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+      pinned.scrollIntoView();
+    }
+    function hold() {   // a moment later, once the photo has taken its size
+      setTimeout(function () { if (pinned) pinned.scrollIntoView(); }, 30);
+    }
+    content.addEventListener('load', hold, true);
+    content.addEventListener('error', hold, true);
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (type) {
+      addEventListener(type, function () { pinned = null; }, { passive: true });
+    });
+    bar.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      goTo(id);
+    });
 
     // Highlight the current section in the menu.
     function menu(ids) {

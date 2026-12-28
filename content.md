@@ -3,7 +3,7 @@ tagline: Full stack renewable energy engineer. Lecco, Italy & Vermont.
 description: Michael Wood — renewable energy engineer in Lecco, Italy. Microgrids, forecasting, and optimal dispatch.
 ---
 
-# Michael Wood
+# Michæl Wood
 
 Swish thump, swish thump. Air becomes breath. Dry snow and a green tea smell to this forest. 
 

@@ -60,7 +60,9 @@ pairs by asking GitHub, so a new one appears once pushed.
 
 `data.html` and `forecast.html` are hand-made pages named in the `PLAIN` list
 in `libraries/pages.js`. Each has a `siteBar()` line after `<body>` for the top bar; add
-it again if you regenerate them.
+it again if you regenerate them. `data.html` also loads
+`libraries/plotly-dark.js` on that line, which gives it a dark mode that follows
+the system setting.
 
 ## Encrypted notes
 
