@@ -48,14 +48,134 @@
     });
   }
 
+  // ---- Endnotes: [^name] in the text, "[^name]: the note" on its own line ----
+  // They are numbered in the order they appear in each post, listed at the end of
+  // the post, and shown in a bubble when the mouse is on the number.
+  var notes = {}, tip = el('div', { 'class': 'note-tip', role: 'tooltip', id: 'note-tip' }), tipFor = null, tipTimer;
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  marked.use({ extensions: [{
+    name: 'note',
+    level: 'inline',
+    start: function (s) { var i = s.indexOf('[^'); return i < 0 ? undefined : i; },
+    tokenizer: function (s) {
+      var m = /^\[\^([^\]\s]+)\]/.exec(s);
+      if (m && Object.prototype.hasOwnProperty.call(notes, m[1])) return { type: 'note', raw: m[0], name: m[1] };
+    },
+    renderer: function (t) { return '<a class="note-ref" data-note="' + t.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"></a>'; }
+  }] });
+
+  function liftNotes(src) {
+    return src.replace(/(```[\s\S]*?```)|^\[\^([^\]\s]+)\]:[ \t]*(.*(?:\n(?: {4}|\t).*)*)\n?/gm,
+      function (all, code, name, text) {
+        if (code) return all;
+        notes[name] = text.replace(/\n\s+/g, ' ');
+        return '';
+      });
+  }
+
+  function endnotes(p) {
+    var refs = [].slice.call(article.querySelectorAll('a.note-ref'));
+    if (!refs.length) return;
+    var order = [], items = [];
+    var ol = el('ol', { 'class': 'notes' });
+    refs.forEach(function (a) {
+      var name = a.getAttribute('data-note'), n = order.indexOf(name) + 1;
+      if (!n) {
+        n = order.push(name);
+        var li = el('li', {}, dropMath(marked.parseInline(notes[name])));
+        li.querySelectorAll('a[href^="http"]').forEach(function (l) { l.target = '_blank'; l.rel = 'noopener'; });
+        items.push(li.innerHTML);
+        var back = el('a', { href: '#' + p.id, 'class': 'back', 'aria-label': 'Back to the text' }, '&#8617;');
+        back.addEventListener('click', function (e) { e.preventDefault(); a.scrollIntoView({ block: 'center', behavior: 'instant' }); });
+        li.appendChild(document.createTextNode(' '));
+        li.appendChild(back);
+        ol.appendChild(li);
+      }
+      a.textContent = n;
+      a.href = '#' + p.id;
+      a.setAttribute('aria-describedby', 'note-tip');
+      var entry = ol.children[n - 1], text = items[n - 1];
+      a.addEventListener('mouseenter', function () { openTip(a, text); });
+      a.addEventListener('focus', function () { openTip(a, text); });
+      a.addEventListener('mouseleave', closeTipSoon);
+      a.addEventListener('blur', closeTipSoon);
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        // On a touch screen a tap opens the bubble; with a mouse a click goes to the list.
+        if (matchMedia('(hover: none)').matches) openTip(a, text);
+        else { closeTip(); entry.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+      });
+    });
+    // Put the numbers in brackets; neighbours share one pair: [3, 4, 5]
+    refs.forEach(function (a) {
+      var prev = a.previousSibling, next = a.nextSibling;
+      var joined = prev && prev.nodeType === 3 && prev.data === ', ' && prev.note;
+      var more = next && next.nodeType === 1 && next.classList.contains('note-ref');
+      if (!joined) a.before('[');
+      var after = document.createTextNode(more ? ', ' : ']');
+      after.note = more;
+      a.after(after);
+    });
+    var last = article.lastElementChild;
+    if (!last || last.tagName !== 'H2') article.appendChild(el('hr'));
+    article.appendChild(ol);
+  }
+
+  // Keep the bubble beside its number; close it once the number is off screen.
+  function placeTip() {
+    if (!tipFor) return;
+    var r = tipFor.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return closeTip();
+    var x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8));
+    var y = r.top - h - 8;
+    if (y < 56) y = r.bottom + 8;   // no room above (the top bar): show it below
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+
+  function openTip(a, html) {
+    clearTimeout(tipTimer);
+    tipFor = a;
+    tip.innerHTML = html;
+    tip.hidden = false;
+    placeTip();
+  }
+  function closeTip() { clearTimeout(tipTimer); tip.hidden = true; tipFor = null; }
+  // A short delay, so the mouse can move into the bubble and use its links.
+  // On a touch screen there is no hovering: the bubble stays until a tap elsewhere.
+  function closeTipSoon() {
+    if (matchMedia('(hover: none)').matches) return;
+    clearTimeout(tipTimer); tipTimer = setTimeout(closeTip, 250);
+  }
+  tip.addEventListener('mouseenter', function () { clearTimeout(tipTimer); });
+  tip.addEventListener('mouseleave', closeTipSoon);
+  addEventListener('scroll', placeTip, { passive: true });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTip(); });
+  addEventListener('click', function (e) { if (tipFor && e.target !== tipFor && !tip.contains(e.target)) closeTip(); });
+
   // ---- Tidy the HTML of one post ----
   function polish(root) {
+    // Images followed, on the next line, by "**Figure 1.2.** ..." become a figure with that caption.
+    root.querySelectorAll('p').forEach(function (p) {
+      var cap = p.querySelector(':scope > strong');
+      if (!cap || !/^Figure /.test(cap.textContent) || p.firstElementChild.nodeName !== 'IMG') return;
+      var f = el('figure'), c = el('figcaption');
+      while (p.firstChild && p.firstChild !== cap) {
+        var n = p.firstChild;
+        if (n.nodeName === 'IMG') { n.decoding = 'async'; n.title = n.alt; f.appendChild(n); }
+        else p.removeChild(n);
+      }
+      while (p.firstChild) c.appendChild(p.firstChild);
+      f.appendChild(c);
+      p.replaceWith(f);
+    });
     // A paragraph holding just one image becomes a figure, with the [ ] text as its caption.
     root.querySelectorAll('p').forEach(function (p) {
       var img = p.querySelector('img');
       if (!img || p.children.length !== 1 || p.textContent.trim()) return;
       var f = el('figure');
-      img.loading = 'lazy'; img.decoding = 'async';
+      img.decoding = 'async';
       f.appendChild(img);
       if (img.alt) f.appendChild(el('figcaption', {}, '')).textContent = img.alt;
       p.replaceWith(f);
@@ -74,7 +194,7 @@
 
   // ---- Split the .md file into posts: every "# Heading" starts one ----
   function build(src) {
-    src = liftMath(src);
+    src = liftNotes(liftMath(src));
     var tokens = marked.lexer(src), used = {}, cur = null;
     tokens.forEach(function (t) {
       if (t.type === 'heading' && t.depth === 1) {
@@ -153,6 +273,8 @@
     html += marked.parser(p.tokens);
     article.innerHTML = dropMath(html);
     polish(article);
+    closeTip();
+    endnotes(p);
 
     // Newer / older links at the bottom (posts are listed newest first).
     var pager = el('nav', { 'class': 'pager', 'aria-label': 'More posts' });

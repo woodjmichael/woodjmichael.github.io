@@ -24,8 +24,8 @@ edit it, commit, push.
 ## Pages
 
 To make a new page, copy `blog.html` to `name.html` (no edits needed) and write
-`name.md`. All such `.html` files are identical; `page.js` and `page.css` do
-the work.
+`name.md`. All such `.html` files are identical; `libraries/page.js` and
+`libraries/page.css` do the work.
 
 - Every `# Heading` in the `.md` starts a new post. Put the newest first. A page
   with one `#` title is simply a single post.
@@ -37,18 +37,25 @@ the work.
   (`\tag{1}` numbers it). Write `\$` for a dollar sign. It is drawn by KaTeX,
   kept in `libraries/katex`.
 - An image alone in its paragraph becomes a figure, and the text in `[ ]` is
-  its caption.
+  its caption. For a longer caption with math or endnotes, keep the text in
+  `[ ]` short and put `**Figure 1.** The caption` on the line right after the
+  image. Post images live in `img/blog/`.
+- Endnotes: write `[^name]` in the text, and `[^name]: The note or reference`
+  on its own line, usually at the end of the post. They are numbered in the order
+  they appear, show in a bubble on hover (tap on a phone), and are listed at the
+  end of the post. Names must be different across the whole file, so give each
+  post its own prefix (`t1-`, `t2-`, ...).
 - A post's address is `name.html#` plus its title in lower case with dashes.
 
 ## Top bar
 
 The home page sections come first, then a divider, then the pages: "Blog" first,
 the others ordered by when `name.html` was first committed (latest furthest
-right). `pages.js` finds `.md` + `.html`
+right). `libraries/pages.js` finds `.md` + `.html`
 pairs by asking GitHub, so a new one appears once pushed.
 
 `data.html` and `forecast.html` are hand-made pages named in the `PLAIN` list
-in `pages.js`. Each has a `siteBar()` line after `<body>` for the top bar; add
+in `libraries/pages.js`. Each has a `siteBar()` line after `<body>` for the top bar; add
 it again if you regenerate them.
 
 ## Encrypted notes
