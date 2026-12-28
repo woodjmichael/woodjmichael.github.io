@@ -42,8 +42,9 @@ the work.
 
 ## Top bar
 
-"Blog" comes first, then the home page sections, then the other pages, ordered
-by when `name.html` was first committed (latest furthest right). `pages.js` finds `.md` + `.html`
+The home page sections come first, then a divider, then the pages: "Blog" first,
+the others ordered by when `name.html` was first committed (latest furthest
+right). `pages.js` finds `.md` + `.html`
 pairs by asking GitHub, so a new one appears once pushed.
 
 `data.html` and `forecast.html` are hand-made pages named in the `PLAIN` list
