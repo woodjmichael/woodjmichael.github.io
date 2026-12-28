@@ -30,9 +30,11 @@ To make a new page, copy `blog.html` to `name.html` (no edits needed) and write
 - Every `# Heading` in the `.md` starts a new post. Put the newest first. A page
   with one `#` title is simply a single post.
 - The outline on the left lists the posts, and the open post's `##`, `###` and
-  `####` headings.
-- A line in italics straight after a post title, like `*July 2024 · Names*`, is
-  the byline. The outline shows the part before the first ` · `.
+  `####` headings. It can be hidden and shown again, and the choice is
+  remembered in that browser. Headings are written without numbers.
+- A line in italics straight after a post title is the subtitle, with the date
+  last: `*Names · Place · **July 2024***`. End a line with `\` to break it.
+  Anything in bold there also appears under the title in the outline.
 - Math is LaTeX: `$y_f - y_t$` inline, or `$$ ... $$` on its own lines
   (`\tag{1}` numbers it). Write `\$` for a dollar sign. It is drawn by KaTeX,
   kept in `libraries/katex`.
@@ -46,6 +48,8 @@ To make a new page, copy `blog.html` to `name.html` (no edits needed) and write
   end of the post. Names must be different across the whole file, so give each
   post its own prefix (`t1-`, `t2-`, ...).
 - A post's address is `name.html#` plus its title in lower case with dashes.
+  Add `/` and a heading, the same way, to link straight to a section:
+  `[Methods](#my-post/methods)`.
 
 ## Top bar
 

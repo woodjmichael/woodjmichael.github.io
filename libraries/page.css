@@ -66,7 +66,19 @@ html { scroll-behavior: smooth; }
 #outline a.on { background: var(--hover); color: var(--accent); font-weight: 600; }
 #outline a.post { font-weight: 600; margin-top: .3rem; }
 #outline small { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); }
-.side-toggle { display: none; }
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 .6rem .8rem; }
+.side-head .side-label { margin: 0; }
+.side-toggle { flex: none; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .25rem .6rem; color: var(--muted); font: .8rem/1.4 var(--sans); cursor: pointer; }
+.side-toggle:hover, .side-toggle:focus-visible { color: var(--accent); border-color: var(--accent); }
+@media (min-width: 52.01rem) {
+  .layout.no-side { display: block; }
+  .no-side .side { position: fixed; top: 3.7rem; left: .7rem; z-index: 15; background: none; border: 0; }
+  .no-side .side-inner { position: static; padding: 0; overflow: visible; }
+  .no-side .side-head { margin: 0; }
+  .no-side .side-label, .no-side #outline { display: none; }
+  .no-side .side-toggle { background: var(--panel); }
+  .no-side main { padding-left: 4rem; padding-right: 4rem; }
+}
 main { padding: 3rem 2.5rem 5rem; min-width: 0; }
 article { margin: 0 auto; }
 article h1, article h2, article h3, article h4, article h5, article h6 { scroll-margin-top: 4.5rem; }
@@ -128,6 +140,8 @@ article ol.notes { padding-left: 2.6rem; }
   .side-inner { position: static; max-height: none; padding: .7rem 1rem; }
   .side-label, #outline { display: none; }
   .side.open #outline { display: block; }
-  .side-toggle { display: inline-block; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .7rem; color: var(--muted); font: .68rem/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .side-head { margin: 0; }
+  .side.open .side-head { margin-bottom: .6rem; }
+  .side-toggle { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
   main { padding: 2rem 1.2rem 4rem; }
 }

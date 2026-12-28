@@ -4,14 +4,37 @@
   document.body.insertAdjacentHTML('afterbegin',
     '<nav class="bar" aria-label="Sections"><div class="bar-inner" id="bar"></div></nav>' +
     '<div class="layout"><aside class="side"><div class="side-inner">' +
-    '<button type="button" class="side-toggle">&#9776; Outline</button><p class="side-label">Outline</p>' +
+    '<div class="side-head"><p class="side-label">Outline</p><button type="button" class="side-toggle"></button></div>' +
     '<nav id="outline" aria-label="Outline"></nav></div></aside>' +
     '<main><article id="post" aria-live="polite"></article></main></div>');
   var bar = document.getElementById('bar'), list = document.getElementById('outline'), article = document.getElementById('post');
   var side = document.querySelector('.side'), posts = [], shown = null, spy = [];
   // name.html reads name.md.
   var source = (location.pathname.split('/').pop().replace(/\.html$/, '') || 'blog') + '.md';
-  document.querySelector('.side-toggle').addEventListener('click', function () { side.classList.toggle('open'); });
+  // Show / hide the outline. On a wide screen it is a left bar that stays hidden
+  // until shown again (remembered); on a narrow one it folds open above the text.
+  var toggle = document.querySelector('.side-toggle'), layout = document.querySelector('.layout');
+  var narrow = matchMedia('(max-width: 52rem)');
+  try { layout.classList.toggle('no-side', localStorage.getItem('outline') === 'hidden'); } catch (e) {}
+  function label() {
+    var open = narrow.matches ? side.classList.contains('open') : !layout.classList.contains('no-side');
+    var text = open ? 'Hide outline' : 'Show outline';
+    toggle.innerHTML = narrow.matches ? '&#9776; Outline' : open ? '&#171;' : '&#9776;';
+    toggle.title = text;
+    toggle.setAttribute('aria-label', text);
+    toggle.setAttribute('aria-expanded', open);
+  }
+  toggle.addEventListener('click', function () {
+    if (narrow.matches) side.classList.toggle('open');
+    else {
+      var hidden = layout.classList.toggle('no-side');
+      try { localStorage.setItem('outline', hidden ? 'hidden' : 'shown'); } catch (e) {}
+    }
+    label();
+    follow();
+  });
+  narrow.addEventListener('change', label);
+  label();
 
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
@@ -205,15 +228,19 @@
     });
     posts.forEach(function (p) {
       p.tokens.links = tokens.links;
-      // A first line that is all in italics is the byline / date, also shown in the list.
+      // A first line that is all in italics is the byline, shown under the title.
       var first = p.tokens.filter(function (t) { return t.type !== 'space'; })[0];
       if (first && first.type === 'paragraph' && first.tokens.length === 1 && first.tokens[0].type === 'em') {
         p.byline = first;
         p.tokens.splice(p.tokens.indexOf(first), 1);
       }
       var a = el('a', { href: '#' + p.id, 'class': 'post' }, dropMath(p.title));
-      // The outline shows the byline up to its first " · " (usually the date).
-      if (p.byline) a.appendChild(el('small', {}, dropMath(marked.Parser.parseInline(p.byline.tokens[0].tokens)).split(' · ')[0]));
+      // Anything in bold in the subtitle is also shown under the title in the outline.
+      if (p.byline) {
+        var sub = el('div', {}, dropMath(marked.Parser.parseInline(p.byline.tokens[0].tokens)));
+        var bold = [].map.call(sub.querySelectorAll('strong'), function (s) { return s.textContent.trim(); });
+        if (bold.length) a.appendChild(el('small')).textContent = bold.join(' · ');
+      }
       p.sections = el('div');
       list.appendChild(a); list.appendChild(p.sections);
       p.link = a;
@@ -224,7 +251,9 @@
     article.addEventListener('click', function (e) {   // links to a heading within the post
       var a = e.target.closest('a[href^="#"]');
       if (!a) return;
-      var h = document.getElementById('h-' + decodeURIComponent(a.getAttribute('href').slice(1)));
+      var to = decodeURIComponent(a.getAttribute('href').slice(1)).split('/');
+      if (to[1] && to[0] !== shown.id) return;   // another post: show() takes it from the address
+      var h = document.getElementById('h-' + to[to.length - 1]);
       if (h) { e.preventDefault(); h.scrollIntoView(); }
     });
   }
@@ -243,7 +272,7 @@
       var a = el('a', { href: '#' + h.id });
       a.textContent = copy.textContent;
       a.style.paddingLeft = (1.3 + (+h.tagName[1] - top) * .9) + 'rem';
-      a.addEventListener('click', function (e) { e.preventDefault(); side.classList.remove('open'); h.scrollIntoView(); });
+      a.addEventListener('click', function (e) { e.preventDefault(); side.classList.remove('open'); label(); h.scrollIntoView(); });
       p.sections.appendChild(a);
       spy.push({ heading: h, link: a });
     });
@@ -259,12 +288,13 @@
 
   function show() {
     if (!posts.length) { article.innerHTML = '<p>No posts yet.</p>'; return; }
-    var id = decodeURIComponent(location.hash.slice(1)), i = 0;
+    var to = decodeURIComponent(location.hash.slice(1)).split('/'), id = to[0], i = 0;
     posts.forEach(function (p, n) { if (p.id === id) i = n; });
     var p = posts[i];
-    if (p === shown) return;
+    if (p === shown) return jump(to[1]);
     shown = p;
     side.classList.remove('open');
+    label();
     posts.forEach(function (q) { q.link.classList.toggle('on', q === p); q.link.removeAttribute('aria-current'); });
     p.link.setAttribute('aria-current', 'page');
 
@@ -286,6 +316,18 @@
     document.title = tmp.textContent + ' · Michael Wood';
     outline(p);
     if (id) scrollTo({ top: 0, behavior: 'instant' });
+    if (to[1]) {
+      // Jump again once the figures have loaded, since they push the text down.
+      jump(to[1]);
+      Promise.all([].map.call(article.querySelectorAll('img'), function (img) {
+        return img.complete || new Promise(function (done) { img.onload = img.onerror = done; });
+      })).then(function () { if (shown === p) jump(to[1]); });
+    }
+  }
+
+  function jump(heading) {
+    var h = heading && document.getElementById('h-' + heading);
+    if (h) h.scrollIntoView({ behavior: 'instant' });
   }
 
   siteBar(bar);
