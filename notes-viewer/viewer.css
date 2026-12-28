@@ -35,7 +35,6 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent); text-underline-offset: .25em; text-decoration-thickness: 1px; }
-    strong, b { color: var(--accent); }
     a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     ::selection { background: var(--accent); color: var(--bg); }
@@ -193,7 +192,7 @@
     .md th, .md td { border: 1px solid var(--border); padding: 5px 9px; text-align: left; vertical-align: top; }
     .md th { background: var(--panel); }
     .md hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
-    .md mark { background: var(--mark); color: inherit; }
+    .md mark { background: none; color: var(--accent); }
     .md li > p { margin: .2em 0; }
 
     @media (max-width: 800px) {

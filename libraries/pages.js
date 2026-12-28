@@ -122,7 +122,7 @@ function siteBar(bar) {
         used[id] = true;
         var a = document.createElement('a');
         a.href = 'index.html#' + id;
-        a.textContent = m[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
+        a.textContent = m[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]|==/g, '');
         bar.appendChild(a);
       });
       return addPageLinks(bar);
@@ -132,3 +132,15 @@ function siteBar(bar) {
       if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2;
     });
 }
+
+// ==highlighted text== in any markdown file is shown in the accent colour.
+if (window.marked) marked.use({ extensions: [{
+  name: 'highlight',
+  level: 'inline',
+  start: function (s) { var i = s.indexOf('=='); return i < 0 ? undefined : i; },
+  tokenizer: function (s) {
+    var m = /^==(?=[^\s=])([\s\S]*?[^\s=])==(?!=)/.exec(s);
+    if (m) return { type: 'highlight', raw: m[0], tokens: this.lexer.inlineTokens(m[1]) };
+  },
+  renderer: function (t) { return '<mark>' + this.parser.parseInline(t.tokens) + '</mark>'; }
+}] });

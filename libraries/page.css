@@ -32,7 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent); text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color .2s, color .2s; }
-strong, b { color: var(--accent); }
+mark { background: none; color: var(--accent); }
 a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--accent); color: var(--bg); }
@@ -97,7 +97,7 @@ article ul, article ol { padding-left: 1.4rem; margin: 0 0 1.2rem; }
 article li { margin-bottom: .45rem; }
 article li::marker { color: var(--muted); }
 .small { font-size: .92rem; color: var(--muted); }
-.small strong { font-weight: 600; }
+.small strong { color: var(--fg); font-weight: 600; }
 
 figure { margin: 2rem 0; }
 figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
@@ -111,7 +111,6 @@ th, td { text-align: left; padding: .45rem 1rem .45rem 0; border-bottom: 1px sol
 th { font: 600 .7rem/1.3 var(--sans); letter-spacing: .06em; color: var(--muted); }
 th[align="right"], td[align="right"] { text-align: right; }
 td:first-child, th:first-child { white-space: nowrap; }
-td strong { color: var(--accent); }
 
 .katex { font-size: 1.05em; position: relative; }   /* keeps KaTeX's hidden MathML inside scrolling tables */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; margin: 1.6rem 0; }

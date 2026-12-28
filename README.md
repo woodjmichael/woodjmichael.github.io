@@ -82,8 +82,9 @@ to serve `content.md` as it is.
 
 ## Look
 
-Bold text takes the accent colour and links have a faint accent underline, on
-every page except `data.html` and `forecast.html`.
+Write `==some words==` to put them in the accent colour (bold is plain bold), and
+links have a faint accent underline. This applies to every page except
+`data.html` and `forecast.html`.
 
 ## Preview
 

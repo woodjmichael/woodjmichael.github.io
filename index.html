@@ -50,7 +50,7 @@
     .has-banner h1 button { color: #e6a100; pointer-events: auto; }
     .has-banner + main .tagline { padding-top: .9rem; }
     a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent); text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color .2s, color .2s; }
-    strong, b { color: var(--accent); }
+    mark { background: none; color: var(--accent); }
     a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     ::selection { background: var(--accent); color: var(--bg); }
@@ -102,7 +102,7 @@
     .story p { font-size: 1.15rem; line-height: 1.75; }
 
     .small { font-size: .95rem; color: var(--muted); }
-    .small b { font-weight: 600; }
+    .small b { color: var(--fg); font-weight: 600; }
 
     .gallery { display: flex; flex-wrap: wrap; gap: .9rem; }
     .gallery::after { content: ""; flex-grow: 10000; }
