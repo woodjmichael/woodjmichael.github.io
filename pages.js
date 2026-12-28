@@ -6,12 +6,9 @@ function addPageLinks(bar) {
   var KEY = 'page-names';
 
   // Names that have both files, according to GitHub (pushed files only).
-  // Remembered for 10 minutes because GitHub limits how often we may ask.
+  // Asked on every visit so a new pair shows at once; the last answer is kept
+  // in case GitHub does not reply (it limits how often we may ask).
   function listed() {
-    try {
-      var c = JSON.parse(sessionStorage.getItem(KEY));
-      if (c && Date.now() - c.at < 600000) return Promise.resolve(c.names);
-    } catch (e) {}
     return fetch(API)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (files) {
@@ -20,10 +17,12 @@ function addPageLinks(bar) {
         var names = Object.keys(have)
           .filter(function (n) { return /\.md$/.test(n) && have[n.slice(0, -3) + '.html']; })
           .map(function (n) { return n.slice(0, -3); });
-        try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), names: names })); } catch (e) {}
+        try { localStorage.setItem(KEY, JSON.stringify(names)); } catch (e) {}
         return names;
       })
-      .catch(function () { return []; });
+      .catch(function () {
+        try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+      });
   }
 
   // When name.html was first committed. This never changes, so it is remembered.

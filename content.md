@@ -23,7 +23,7 @@ Also by having fun. I love what I do.
 
 **Tools:** Python (pandas, TensorFlow, Pyomo), Generative AI (Claude code), PowerWorld, System Advisor Model, QGIS, soldering iron, sewing machine. English native, Italian professional.
 
-More: [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyPIlUZNbY9Pzc/edit?usp=drivesdk) and [linkedin](https://www.linkedin.com/in/woodjmichael)
+More on [LinkedIn](https://www.linkedin.com/in/woodjmichael). 
 
 ## Research
 

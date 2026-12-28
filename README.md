@@ -46,8 +46,7 @@ latest one added is furthest right. To add one, copy `blog.html` to
 `notes.html` and write `notes.md`; `notes.html` reads `notes.md` by itself.
 
 `pages.js` finds the pairs by asking GitHub which files are in the repository,
-so a new pair appears once it is pushed (allow about 10 minutes if the site is
-already open). In local preview only the blog, and pairs already on GitHub,
+so a new pair appears once it is pushed (GitHub can take a minute or two). In local preview only the blog, and pairs already on GitHub,
 are listed.
 
 ## How it is put together
