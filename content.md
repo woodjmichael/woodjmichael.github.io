@@ -9,7 +9,7 @@ banner_alt: I like this photo a lot (Grigna Settentrionale, Lombardy, Italy)
 
 # Michæl Wood
 
-Swish thump, swish thump. Air becomes breath. Dry snow and a green tea smell to this forest. 
+*Swish thump, swish thump.* Air becomes breath. Dry snow and a green tea smell to this forest. 
 
 While backcountry ski touring I quite literally have hours to think about Ted Chiang short stories, error distributions, and what we're going to do about all this climate change. And sandwiches.
 
