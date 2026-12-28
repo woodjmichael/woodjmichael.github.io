@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
   <title>Nota Bene</title>
-  <!-- Content is stored encrypted in notes-viewer-claude/nota-bene/ and decrypted here in the browser.
-       Rebuild it with: node notes-viewer-claude/build.mjs (see the header of that file) -->
-  <link rel="stylesheet" href="notes-viewer-claude/viewer.css">
+  <!-- Content is stored encrypted in notes-viewer/nota-bene/ and decrypted here in the browser.
+       Rebuild it with: node notes-viewer/build.mjs (see the header of that file) -->
+  <link rel="stylesheet" href="notes-viewer/viewer.css">
 </head>
 <body>
   <div id="lock">
@@ -43,9 +43,9 @@
     </main>
   </div>
 
-  <script>window.NOTES_VIEWER = { dataDir: 'notes-viewer-claude/nota-bene/', mode: 'tree', title: 'Nota Bene' };</script>
+  <script>window.NOTES_VIEWER = { dataDir: 'notes-viewer/nota-bene/', mode: 'tree', title: 'Nota Bene' };</script>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-  <script src="notes-viewer-claude/viewer.js"></script>
+  <script src="notes-viewer/viewer.js"></script>
 </body>
 </html>

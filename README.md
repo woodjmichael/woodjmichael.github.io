@@ -21,38 +21,44 @@ edit it, commit, push.
 - Tables, *italics*, **bold**, lists, [links](https://example.com) and
   `code` all work as normal markdown.
 
-## The blog
+## Pages
 
-`blog.html` shows the posts written in `blog.md`.
+To make a new page, copy `blog.html` to `name.html` (no edits needed) and write
+`name.md`. All such `.html` files are identical; `page.js` and `page.css` do
+the work.
 
-- Every `# Heading` in `blog.md` starts a new post and adds it to the list on
-  the left. Put the newest post at the top of the file.
-- A line in italics straight after the title, like `*July 2024 · Names*`, is
-  the byline. The list on the left shows the part before the first ` · `.
-- Inside a post, `##` is a section, `###` a sub-section, `####` below that.
-- Math is LaTeX: `$y_f - y_t$` inline, or `$$ ... $$` on its own lines for a
-  displayed equation (`\tag{1}` numbers it). Write `\$` for a dollar sign.
+- Every `# Heading` in the `.md` starts a new post. Put the newest first. A page
+  with one `#` title is simply a single post.
+- The outline on the left lists the posts, and the open post's `##`, `###` and
+  `####` headings.
+- A line in italics straight after a post title, like `*July 2024 · Names*`, is
+  the byline. The outline shows the part before the first ` · `.
+- Math is LaTeX: `$y_f - y_t$` inline, or `$$ ... $$` on its own lines
+  (`\tag{1}` numbers it). Write `\$` for a dollar sign. It is drawn by KaTeX,
+  kept in `libraries/katex`.
 - An image alone in its paragraph becomes a figure, and the text in `[ ]` is
-  its caption. Post images live in `img/blog/`.
-- A post's address is `blog.html#` plus its title in lower case with dashes.
+  its caption.
+- A post's address is `name.html#` plus its title in lower case with dashes.
 
-Math is drawn by KaTeX, kept in `vendor/katex`.
+## Top bar
 
-## Pages in the top bar
+The home page sections come first, then the pages, ordered by when `name.html`
+was first committed (latest furthest right). `pages.js` finds `.md` + `.html`
+pairs by asking GitHub, so a new one appears once pushed.
 
-Any `name.md` + `name.html` pair in the main folder gets a top-bar link called
-"Name". They are ordered by when `name.html` was first committed, so the
-latest one added is furthest right. To add one, copy `blog.html` to
-`notes.html` and write `notes.md`; `notes.html` reads `notes.md` by itself.
+`data.html` and `forecast.html` are hand-made pages named in the `PLAIN` list
+in `pages.js`. Each has a `siteBar()` line after `<body>` for the top bar; add
+it again if you regenerate them.
 
-`pages.js` finds the pairs by asking GitHub which files are in the repository,
-so a new pair appears once it is pushed (GitHub can take a minute or two). In local preview only the blog, and pairs already on GitHub,
-are listed.
+## Encrypted notes
+
+`equanimity.html` and `nota-bene.html` use `notes-viewer/`; see the top of
+`notes-viewer/build.mjs`.
 
 ## How it is put together
 
 `index.html` holds the styling and a script that loads `content.md` in the
-browser and renders it with `vendor/marked`. `.nojekyll` tells GitHub Pages
+browser and renders it with `libraries/marked`. `.nojekyll` tells GitHub Pages
 to serve `content.md` as it is.
 
 ## Preview

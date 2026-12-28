@@ -1,9 +1,11 @@
 // Adds a top-bar link for every name.md + name.html pair in the main folder,
-// oldest first, so the latest one added is furthest right.
+// oldest first, so the latest one added is furthest right. The pages in PLAIN are
+// listed too, though they are hand-made .html with no .md.
 function addPageLinks(bar) {
   var REPO = 'https://api.github.com/repos/woodjmichael/woodjmichael.github.io/';
   var API = REPO + 'contents/';
   var KEY = 'page-names';
+  var PLAIN = ['data', 'forecast'];
 
   // Names that have both files, according to GitHub (pushed files only).
   // Asked on every visit so a new pair shows at once; the last answer is kept
@@ -57,10 +59,10 @@ function addPageLinks(bar) {
   return listed().then(function (names) {
     // Always try "blog", so it shows in local preview and if GitHub does not answer.
     if (names.indexOf('blog') < 0) names = names.concat('blog');
-    names = names.filter(function (n) { return n !== 'index'; });
-    // Keep only pairs that this server really has.
+    names = names.filter(function (n) { return n !== 'index' && PLAIN.indexOf(n) < 0; }).concat(PLAIN);
+    // Keep only pages that this server really has.
     return Promise.all(names.map(function (n) {
-      return Promise.all([exists(n + '.md'), exists(n + '.html')])
+      return Promise.all([PLAIN.indexOf(n) >= 0 || exists(n + '.md'), exists(n + '.html')])
         .then(function (ok) {
           return ok[0] && ok[1] ? added(n).then(function (time) { return { name: n, time: time }; }) : null;
         });
@@ -84,4 +86,48 @@ function addPageLinks(bar) {
       bar.appendChild(a);
     });
   });
+}
+
+// The whole top bar (home page sections, then pages) for pages other than the
+// home page. Without an argument it adds its own bar at the top of the page.
+function siteBar(bar) {
+  if (!bar) {
+    var style = document.createElement('style');
+    style.textContent =
+      '.site-bar{border-bottom:1px solid rgba(128,128,128,.3);font:.72rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}' +
+      '.site-bar div{max-width:80rem;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:1.3rem;overflow-x:auto;white-space:nowrap}' +
+      '.site-bar a{color:inherit;opacity:.65;text-decoration:none;padding:1.15rem 0 1.05rem;border-bottom:1px solid transparent}' +
+      '.site-bar a:hover,.site-bar a.on{opacity:1}.site-bar a.on{border-bottom-color:#b87d00}' +
+      '.site-bar .sep{width:1px;height:1rem;background:rgba(128,128,128,.4);flex:none}';
+    document.head.appendChild(style);
+    var nav = document.createElement('nav');
+    nav.className = 'site-bar';
+    bar = nav.appendChild(document.createElement('div'));
+    document.body.insertBefore(nav, document.body.firstChild);
+    var pad = getComputedStyle(document.body);   // reach the edges despite the page's own margins
+    nav.style.margin = '-' + pad.marginTop + ' -' + pad.marginRight + ' 0 -' + pad.marginLeft;
+  }
+  return fetch('content.md', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .catch(function () { return ''; })
+    .then(function (src) {
+      var used = { top: true, story: true };
+      src.replace(/```[\s\S]*?```|<!--[\s\S]*?-->/g, '').split(/\r?\n/).forEach(function (line) {
+        var m = /^##[ \t]+(.*?)[ \t#]*$/.exec(line);
+        if (!m) return;
+        var base = m[1].toLowerCase().replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+        var id = base, n = 2;
+        while (used[id]) id = base + '-' + n++;
+        used[id] = true;
+        var a = document.createElement('a');
+        a.href = 'index.html#' + id;
+        a.textContent = m[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
+        bar.appendChild(a);
+      });
+      return addPageLinks(bar);
+    })
+    .then(function () {
+      var on = bar.querySelector('a.on');   // keep this page's link in view on narrow screens
+      if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2;
+    });
 }

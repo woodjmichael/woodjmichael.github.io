@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Encrypt markdown notes for nota-bene.html and equanimity.html.
 //
-//   node notes-viewer-claude/build.mjs <source> <output-dir>
+//   node notes-viewer/build.mjs <source> <output-dir>
 //
-//   node notes-viewer-claude/build.mjs ~/Documents/Nota-Bene       notes-viewer-claude/nota-bene
-//   node notes-viewer-claude/build.mjs ~/Documents/Equanimity/equanimity.md notes-viewer-claude/equanimity
+//   node notes-viewer/build.mjs ~/Documents/Nota-Bene       notes-viewer/nota-bene
+//   node notes-viewer/build.mjs ~/Documents/Equanimity/equanimity.md notes-viewer/equanimity
 //
 // <source> is a folder of .md notes or a single .md file. The source is only read.
 // Images are included when a note references their file name. Output is
@@ -22,7 +22,7 @@ import path from 'node:path';
 
 const [srcArg, outArg] = process.argv.slice(2);
 if (!srcArg || !outArg) {
-  console.error('Usage: node notes-viewer-claude/build.mjs <notes folder or .md file> <output dir>');
+  console.error('Usage: node notes-viewer/build.mjs <notes folder or .md file> <output dir>');
   process.exit(1);
 }
 const SRC = path.resolve(srcArg.replace(/^~(?=\/|$)/, process.env.HOME));
