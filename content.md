@@ -87,12 +87,7 @@ More: [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0V
 
 ## Connection
 
-If you'd like to say hello, you can find me on:
-
-- [LinkedIn](https://www.linkedin.com/in/woodjmichael)
-- [GitHub](https://github.com/woodjmichael)
-
-
+If you'd like to say hello, you can find me on [LinkedIn](https://www.linkedin.com/in/woodjmichael) or [GitHub](https://github.com/woodjmichael).
 
 
 
