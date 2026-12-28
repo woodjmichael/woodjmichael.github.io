@@ -1,5 +1,6 @@
-// Adds a top-bar link for every name.md + name.html pair in the main folder,
-// oldest first, so the latest one added is furthest right. The pages in PLAIN are
+// Adds a top-bar link for every name.md + name.html pair in the main folder.
+// "Blog" goes at the very front of the bar; the rest follow the home page
+// sections, oldest first, so the latest one added is furthest right. The pages in PLAIN are
 // listed too, though they are hand-made .html with no .md.
 function addPageLinks(bar) {
   var REPO = 'https://api.github.com/repos/woodjmichael/woodjmichael.github.io/';
@@ -71,6 +72,8 @@ function addPageLinks(bar) {
     var names = pages.filter(Boolean).sort(function (a, b) {
       return a.time === b.time ? a.name.localeCompare(b.name) : a.time < b.time ? -1 : 1;
     }).map(function (p) { return p.name; });
+    var hasBlog = names.indexOf('blog') >= 0;
+    names = names.filter(function (n) { return n !== 'blog'; });
     if (names.length && bar.children.length) {
       var sep = document.createElement('span');
       sep.className = 'sep';
@@ -78,12 +81,13 @@ function addPageLinks(bar) {
       bar.appendChild(sep);
     }
     var here = location.pathname.split('/').pop().replace(/\.html$/, '');
-    names.forEach(function (n) {
+    (hasBlog ? ['blog'] : []).concat(names).forEach(function (n) {
       var a = document.createElement('a'), label = n.replace(/[-_]+/g, ' ');
       a.href = n + '.html';
       a.textContent = label.charAt(0).toUpperCase() + label.slice(1);
       if (n === here) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
-      bar.appendChild(a);
+      if (n === 'blog') bar.insertBefore(a, bar.firstChild);
+      else bar.appendChild(a);
     });
   });
 }
