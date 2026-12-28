@@ -14,7 +14,7 @@
       --fg: #1f1d1a;
       --muted: #7a746b;
       --line: #e4dfd6;
-      --accent: #c2410c;
+      --accent: #b87d00;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
@@ -25,7 +25,7 @@
         --fg: #ece8df;
         --muted: #8f897d;
         --line: #2a2822;
-        --accent: #f59e42;
+        --accent: #e6a100;
       }
     }
     * { box-sizing: border-box; }
@@ -141,10 +141,13 @@
 
 <script src="vendor/marked/marked.umd.js"></script>
 <script src="vendor/katex/katex.min.js"></script>
+<script src="pages.js"></script>
 <script>
 (function () {
   var bar = document.getElementById('bar'), list = document.getElementById('posts'), article = document.getElementById('post');
   var posts = [];
+  // blog.html reads blog.md; a copy called notes.html reads notes.md.
+  var source = (location.pathname.split('/').pop().replace(/\.html$/, '') || 'blog') + '.md';
 
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
@@ -186,12 +189,9 @@
       fm.meta.links.forEach(function (l) {
         var a = el('a', { href: l.href }); a.textContent = l.label;
         if (/(linkedin|github)\.com/.test(l.href)) a.rel = 'me';
-        if (/(^|\/)blog\.html/.test(l.href)) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
         bar.appendChild(a);
       });
     }
-    var on = bar.querySelector('a.on');   // keep "Blog" in view on narrow screens
-    if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2;
   }
 
   // ---- Math: $inline$ and $$display$$, rendered with KaTeX ----
@@ -295,13 +295,18 @@
   fetch('content.md', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.text() : ''; })
     .then(buildBar)
+    .then(function () { return addPageLinks(bar); })
+    .then(function () {
+      var on = bar.querySelector('a.on');   // keep this page's link in view on narrow screens
+      if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2;
+    })
     .catch(function () {});
 
-  fetch('blog.md', { cache: 'no-cache' })
+  fetch(source, { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(build)
     .catch(function (e) {
-      article.innerHTML = '<p>Sorry, the posts could not be loaded. Here is the <a href="blog.md">plain text version</a>.</p>';
+      article.innerHTML = '<p>Sorry, the posts could not be loaded. Here is the <a href="' + source + '">plain text version</a>.</p>';
       console.error(e);
     });
 })();

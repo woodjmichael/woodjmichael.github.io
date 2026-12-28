@@ -13,7 +13,7 @@
       --fg: #1f1d1a;
       --muted: #7a746b;
       --line: #e4dfd6;
-      --accent: #c2410c;
+      --accent: #b87d00;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
@@ -24,7 +24,7 @@
         --fg: #ece8df;
         --muted: #8f897d;
         --line: #2a2822;
-        --accent: #f59e42;
+        --accent: #e6a100;
       }
     }
     * { box-sizing: border-box; }
@@ -158,6 +158,7 @@
 </main>
 
 <script src="vendor/marked/marked.umd.js"></script>
+<script src="pages.js"></script>
 <script>
 
   // Build the page from content.md.
@@ -285,6 +286,7 @@
           bar.appendChild(a);
         });
       }
+      addPageLinks(bar);
       menu(ids);
       if (location.hash.length > 1) {
         var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -301,7 +303,7 @@
         ids.forEach(function (id) { var s = document.getElementById(id); if (s && s.offsetTop <= y) cur = id; });
         if (ids.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
         ids.forEach(function (id) { links[id].classList.toggle('on', id === cur); });
-        // Slide the menu along with the page, ending at LinkedIn / GitHub.
+        // Slide the menu along with the page, ending at the last link.
         var max = bar.scrollWidth - bar.clientWidth, h = document.documentElement;
         var total = h.scrollHeight - h.clientHeight;
         if (max > 0 && total > 0) bar.scrollLeft = Math.min(1, Math.max(0, window.scrollY / total)) * max;

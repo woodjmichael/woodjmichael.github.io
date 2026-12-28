@@ -5,9 +5,8 @@ edit it, commit, push.
 
 ## How content.md works
 
-- The block between the `---` lines at the top sets the tagline, the search
-  description, and the links at the right-hand end of the top bar (one
-  `- [Label](url)` per line, in order).
+- The block between the `---` lines at the top sets the tagline and the
+  search description.
 - `# Title` is the name at the top of the page. Use it once.
 - Text between the title and the first `## Heading` is the intro.
 - Every `## Heading` starts a new section and adds it to the top bar.
@@ -24,9 +23,7 @@ edit it, commit, push.
 
 ## The blog
 
-`blog.html` shows the posts written in `blog.md`. The top bar is the same
-as the home page; the "Blog" entry in it is the `- [Blog](blog.html)` line in
-the `content.md` links.
+`blog.html` shows the posts written in `blog.md`.
 
 - Every `# Heading` in `blog.md` starts a new post and adds it to the list on
   the left. Put the newest post at the top of the file.
@@ -40,6 +37,18 @@ the `content.md` links.
 - A post's address is `blog.html#` plus its title in lower case with dashes.
 
 Math is drawn by KaTeX, kept in `vendor/katex`.
+
+## Pages in the top bar
+
+Any `name.md` + `name.html` pair in the main folder gets a top-bar link called
+"Name". They are ordered by when `name.html` was first committed, so the
+latest one added is furthest right. To add one, copy `blog.html` to
+`notes.html` and write `notes.md`; `notes.html` reads `notes.md` by itself.
+
+`pages.js` finds the pairs by asking GitHub which files are in the repository,
+so a new pair appears once it is pushed (allow about 10 minutes if the site is
+already open). In local preview only the blog, and pairs already on GitHub,
+are listed.
 
 ## How it is put together
 

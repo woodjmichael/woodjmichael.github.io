@@ -1,11 +1,6 @@
 ---
 tagline: Full stack renewable energy engineer. Lecco, Italy & Vermont.
 description: Michael Wood — renewable energy engineer in Lecco, Italy. Microgrids, forecasting, and optimal dispatch.
-links:
-  - [Blog](blog.html)
-  - [LinkedIn](https://www.linkedin.com/in/woodjmichael)
-  - [GitHub](https://github.com/woodjmichael)
-  - [Resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0VUyPIlUZNbY9Pzc/edit?usp=drivesdk)
 ---
 
 # Michael Wood
@@ -92,7 +87,22 @@ More: [resume](https://docs.google.com/document/d/1uwV87kgcyQNwL-aGCIcN-6sHRTA0V
 
 ## Connection
 
-If you'd like to say hello, you can find me on [linkedin](https://www.linkedin.com/in/woodjmichael) or [github](https://github.com/woodjmichael).
+If you'd like to say hello, you can find me on:
+
+- [LinkedIn](https://www.linkedin.com/in/woodjmichael)
+- [GitHub](https://github.com/woodjmichael)
+
+
+
+
+
+
+
+
+
+----------------------------
+
+
 
 > “The first principle is that you must not fool yourself—and you are the easiest person to fool.”
 >
