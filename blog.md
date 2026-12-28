@@ -580,7 +580,7 @@ This is mostly a qualitative explanation of a rolling horizon optimizer, which w
 [^t1-35]: W. Y. Liu, Y. H. Chiang, C. C. Lin, "Adopting renewable energies to meet the carbon reduction target: Is forest carbon sequestration cheaper?", *Energy*, vol. 246, pp. 123328, 2022.
 [^t1-36]: J. Gómez-Catasús, et al., "Solar photovoltaic energy development and biodiversity conservation: Current knowledge and research gaps", *Conservation Letters*, pp. e13025, 2024.
 
-# Energy Management: the Decision Maker
+# Energy Management: The Decision Maker
 
 *PhD Thesis · Michael Wood · Politecnico di Milano · **Oct 2025***
 
