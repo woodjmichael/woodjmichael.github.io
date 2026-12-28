@@ -1,7 +1,6 @@
 # The Value of Forecasting
 
-*The Effect of Building Load Forecast Errors on the Performance of an Optimal Energy Management System\
-Michael Wood, Emanuele Ogliari, Sonia Leva · Department of Energy, Politecnico di Milano · **July 2024***
+*The Effect of Building Load Forecast Errors on the Performance of an Optimal Energy Management System  · Michael Wood, Emanuele Ogliari, Sonia Leva · Department of Energy, Politecnico di Milano · **July 2024***
 
 **Abstract** — Distributed renewable resources and microgrids will be a crucial technology during the energy transition. Fully utilizing these to reduce consumer electric costs will often necessitate forecasting electric load, required to solve the unit commitment problem. Traditional forecasting methods and also modern machine learning algorithms are often trained and evaluated on mean squared error, which may not be the best choice for designing forecasts that work effectively with a downstream decision maker: an optimal energy management system. This novel work constructs several different forecasts with different error distributions to study the error impact on simulated optimal battery dispatch in a building microgrid. The findings are that forecast error is most important during peak load periods and peak price periods, especially with consumer demand charges in place, and a zero-bias or random Gaussian error distribution is not necessarily advantageous.
 
@@ -235,9 +234,9 @@ Some limitations of the study are: not including typical forecast models like re
 [^v-15]: R. J. Hyndman et al., "Another look at forecast-accuracy metrics for intermittent demand," *Foresight: The International Journal of Applied Forecasting*, vol. 4, no. 4, pp. 43–46, 2006.
 
 
-# Thesis 1: Introduction
+# Thesis Introduction
 
-*Michael Wood · Politecnico di Milano · **Oct 2025***
+*PhD Thesis · Michael Wood · Politecnico di Milano · **Oct 2025***
 
 > It is difficult to make predictions, especially about the future.
 >
@@ -581,9 +580,9 @@ This is mostly a qualitative explanation of a rolling horizon optimizer, which w
 [^t1-35]: W. Y. Liu, Y. H. Chiang, C. C. Lin, "Adopting renewable energies to meet the carbon reduction target: Is forest carbon sequestration cheaper?", *Energy*, vol. 246, pp. 123328, 2022.
 [^t1-36]: J. Gómez-Catasús, et al., "Solar photovoltaic energy development and biodiversity conservation: Current knowledge and research gaps", *Conservation Letters*, pp. e13025, 2024.
 
-# Thesis 2: Decision Maker
+# Energy Management: the Decision Maker
 
-*Michael Wood · Politecnico di Milano · **Oct 2025***
+*PhD Thesis · Michael Wood · Politecnico di Milano · **Oct 2025***
 
 > All computers are just carefully organized sand. Everything is hard until someone makes it easy.
 >
@@ -1075,9 +1074,9 @@ Some limitations of the study are: not including typical forecast models like re
 [^t2-34]: O. Omoyele, et al., "Impact of temporal resolution on the design and reliability of residential energy systems", *Energy and Buildings*, pp. 114411, 2024.
 [^t2-35]: R. J. Hyndman, others, "Another look at forecast-accuracy metrics for intermittent demand", *Foresight: The International Journal of Applied Forecasting*, vol. 4, pp. 43-46, 2006.
 
-# Thesis 3: Making Better Forecasts: ELBA
+# Making Better Forecasts: ELBA
 
-*Michael Wood · Politecnico di Milano · **Oct 2025***
+*PhD Thesis · Michael Wood · Politecnico di Milano · **Oct 2025***
 
 > The first principle is that you must not fool yourself — and you are the easiest person to fool.
 >
@@ -1906,9 +1905,9 @@ Finally, it is important to highlight that incorporating exogenous factors such 
 [^t3-107]: J. Brownlee, "A gentle introduction to SARIMA for time series forecasting in python", Online, 2019.
 [^t3-108]: P. Norton, C. Christensen, E. Hancock, G. Barker, P. Reeves, "NREL/habitat for humanity zero energy home: A cold-climate case study for affordable zero energy homes", National Renewable Energy Laboratory (NREL), 2008.
 
-# Thesis 4: Microgrid Simulations and Testing
+# Microgrid Simulations and Testing
 
-*Michael Wood · Politecnico di Milano · **Oct 2025***
+*PhD Thesis · Michael Wood · Politecnico di Milano · **Oct 2025***
 
 > ..in theory there is no difference between theory and practice, while in practice there is?
 >
@@ -2070,9 +2069,9 @@ However some possible mistakes are evident from the EMS, caused by errors in the
 [^t4-3]: M. Wood, E. Ogliari, A. Nespoli, T. Simpkins, S. Leva, "Day ahead electric load forecast: A comprehensive LSTM-EMD methodology and several diverse case studies", *Forecasting*, vol. 5, pp. 297-314, 2023.
 [^t4-4]: M. Wood, E. Ogliari, S. Leva, "Peak shaving with bifacial solar PV: Simulated storage battery dispatch for electric vehicle charging", *2024 IEEE international conference on environment and electrical engineering and 2024 IEEE industrial and commercial power systems europe (EEEIC i&CPS europe)*, pp. 1-6, 2024. [doi](https://doi.org/10.1109/EEEIC/ICPSEurope61470.2024.10751488)
 
-# Thesis 5: Conclusions
+# Thesis Conclusions
 
-*Michael Wood · Politecnico di Milano · **Oct 2025***
+*PhD Thesis · Michael Wood · Politecnico di Milano · **Oct 2025***
 
 muGrid Analytics, with its core competency in the cost-effective design and operation of behind-the-meter distributed and renewable energy resources, sponsored this research with the research objective of identifying or developing, using the most effective tools in modern computational intelligence, a high performance and robust building-scale electric load forecaster to be used in behind-the-meter, optimized renewable energy management. After thoroughly studying the decision maker which will act upon the forecasted values and an expansive literature review, a novel method ELBA was developed: EMD-LSTM with Bayesian inference and Attention. The method is ensemble-ready, and when used with a novel forecast called MSP, ELBA achieved a forecast skill of 40.7% over a benchmark of SP, with 96% of forecasted days having a positive skill (error less than the benchmark). The EMD-LSTM portion was tested on several large datasets in offline simulations. The full ELBA method was validated with online microgrid operation, resulting in a final energy cost matching to within 0.15% of the simulated value. The following are a summary of the findings of this research.
 
