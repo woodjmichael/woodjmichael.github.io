@@ -1,9 +1,9 @@
-# woodjmichael.github.io
+# **woodjmichael.github.io**
 
-My personal website. Everything on the home page comes from `content.md`:
-edit it, commit, push.
+*My personal website. Everything on the home page comes from `content.md`:*
+*edit it, commit, push.*
 
-## How content.md works
+# How content.md works
 
 - The block between the `---` lines at the top sets the tagline and the
   search description.
@@ -26,7 +26,7 @@ edit it, commit, push.
 - Tables, *italics*, **bold**, lists, [links](https://example.com) and
   `code` all work as normal markdown.
 
-## Pages
+# Pages
 
 To make a new page, copy `blog.html` to `name.html` (no edits needed) and write
 `name.md`. All such `.html` files are identical; `libraries/page.js` and
@@ -56,7 +56,7 @@ To make a new page, copy `blog.html` to `name.html` (no edits needed) and write
   Add `/` and a heading, the same way, to link straight to a section:
   `[Methods](#my-post/methods)`.
 
-## Top bar
+# Top bar
 
 The home page sections come first, then a divider, then the pages: "Blog" first,
 the others ordered by when `name.html` was first committed (latest furthest
@@ -69,24 +69,31 @@ it again if you regenerate them. `data.html` also loads
 `libraries/plotly-dark.js` on that line, which gives it a dark mode that follows
 the system setting.
 
-## Encrypted notes
+# Encrypted notes
 
 `equanimity.html` and `nota-bene.html` use `notes-viewer/`; see the top of
 `notes-viewer/build.mjs`.
 
-## How it is put together
+Math works as on the other pages: `$y = mx + b$` inline or `$$ ... $$`, drawn
+by KaTeX. Write `\$` for a plain dollar sign.
+
+## Passphrases
+
+Are saved in the **Passwords and Keys** Ubuntu app.
+
+# How it is put together
 
 `index.html` holds the styling and a script that loads `content.md` in the
 browser and renders it with `libraries/marked`. `.nojekyll` tells GitHub Pages
 to serve `content.md` as it is.
 
-## Look
+# Look
 
 Write `==some words==` to put them in the accent colour (bold is plain bold), and
 links have a faint accent underline. This applies to every page except
 `data.html` and `forecast.html`.
 
-## Preview
+# Preview
 
 Run `python3 -m http.server` in this folder and open http://localhost:8000.
 Opening `index.html` directly as a file will not load the content.

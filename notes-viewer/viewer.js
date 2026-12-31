@@ -257,8 +257,47 @@
       }
     }
 
+    // ---------- math: $inline$ and $$display$$, rendered with KaTeX ----------
+    // Lifted out before the markdown is read (so _ * and \\ inside it survive) and
+    // drawn afterwards. \$ is a plain dollar sign; code is left alone.
+    let math = [];
+
+    function liftMath(md) {
+      math = [];
+      return md.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`)|\\\$|\$\$([\s\S]+?)\$\$|\$(?=\S)((?:\\.|[^$\\\n])*?(?:\\.|[^\s\\$]))\$(?!\d)/g,
+        (all, code, display, inline) => {
+          if (code || (display == null && inline == null)) return all;
+          math.push({ raw: all, tex: display ?? inline, display: display != null });
+          return `KATEXMATH${math.length - 1}X`;
+        });
+    }
+
+    function drawMath(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (n.nodeValue.includes('KATEXMATH')) nodes.push(n);
+      }
+      for (const n of nodes) {
+        const inCode = n.parentElement?.closest('pre, code');
+        const parts = n.nodeValue.split(/KATEXMATH(\d+)X/).map((part, i) => {
+          if (i % 2 === 0) return part;
+          const m = math[+part];
+          if (!m) return '';
+          if (inCode || !window.katex) return m.raw;
+          const span = document.createElement('span');
+          // In a > quote, the ">" at the start of each line is not part of the formula
+          const tex = n.parentElement?.closest('blockquote') ? m.tex.replace(/^[ \t]*>[ \t]?/gm, '') : m.tex;
+          katex.render(tex, span, { displayMode: m.display, throwOnError: false });
+          return span;
+        });
+        n.replaceWith(...parts);
+      }
+    }
+
     function preprocess(md) {
       md = md.replace(/^\uFEFF/, '');
+      md = liftMath(md);
       // Typora accepts spaces in link targets; CommonMark needs them wrapped in <...>
       md = md.replace(/(!?\[[^\]\n]*\]\()([^)<>"\n]*? [^)<>"\n]*?)\)/g, '$1<$2>)');
       // ==highlight==
@@ -296,6 +335,7 @@
       const tpl = document.createElement('template');
       tpl.innerHTML = DOMPurify.sanitize(marked.parse(preprocess(src), { gfm: true, breaks: false }));
       const frag = tpl.content;
+      drawMath(frag);
 
       const used = new Set();
       for (const h of frag.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
@@ -389,7 +429,9 @@
       for (const h of heads) {
         const a = document.createElement('a');
         a.href = '#' + h.id;
-        a.textContent = h.textContent.trim();
+        const text = h.cloneNode(true);
+        text.querySelectorAll('.katex-mathml').forEach((m) => m.remove());
+        a.textContent = text.textContent.trim();
         a.title = a.textContent;
         a.style.paddingLeft = `calc(8px + ${(+h.tagName[1] - top) * 14}px)`;
         a.addEventListener('click', (e) => { e.preventDefault(); goToHeading(h.id); });
