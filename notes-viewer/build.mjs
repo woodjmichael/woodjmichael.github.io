@@ -73,7 +73,7 @@ async function readPassphrase() {
   const a = await ask('Passphrase: ');
   const b = await ask('Repeat passphrase: ');
   if (a !== b) { console.error('Passphrases do not match.'); process.exit(1); }
-  if (a.length < 12) { console.error('Use at least 12 characters.'); process.exit(1); }
+  if (!a) { console.error('The passphrase cannot be empty.'); process.exit(1); }
   return a;
 }
 
